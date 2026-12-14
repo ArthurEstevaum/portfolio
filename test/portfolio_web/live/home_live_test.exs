@@ -102,5 +102,11 @@ defmodule PortfolioWeb.HomeLiveTest do
            )
 
     assert has_element?(view, ~s(#contato a[href="/cv/cv-pt.pdf"]))
+
+    assert has_element?(
+             view,
+             ~s(#contato a[href="mailto:arthur.estevao@beholder.app.br"]),
+             "arthur.estevao@beholder.app.br"
+           )
   end
 end
