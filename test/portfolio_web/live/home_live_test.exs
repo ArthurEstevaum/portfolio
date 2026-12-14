@@ -15,9 +15,8 @@ defmodule PortfolioWeb.HomeLiveTest do
 
     for {id, roman} <- [
           {"beholder", "I."},
-          {"gravador", "II."},
-          {"kmp", "III."},
-          {"hermex", "IV."}
+          {"hermex", "II."},
+          {"jira", "III."}
         ] do
       assert has_element?(view, ~s(article[data-project="#{id}"]), roman)
     end
@@ -34,7 +33,33 @@ defmodule PortfolioWeb.HomeLiveTest do
     {:ok, view, html} = live(build_conn(), "/en")
     assert html =~ "I build backends in Elixir that can take the heat."
     refute has_element?(view, ~s(article[data-project="beholder"][data-fallback="true"]))
-    assert has_element?(view, ~s(article[data-project="gravador"][data-fallback="true"]))
+    refute has_element?(view, ~s(article[data-fallback="true"]))
+  end
+
+  test "cards de projeto levam aos links externos" do
+    {:ok, view, _html} = live(build_conn(), "/pt")
+
+    assert has_element?(
+             view,
+             ~s(article[data-project="beholder"] a[href="https://demo.beholder.app.br"][target="_blank"]),
+             "Ver a demo"
+           )
+
+    assert has_element?(
+             view,
+             ~s(article[data-project="jira"] a[href="https://github.com/mxs2/stefanini-challenge"]),
+             "Ver no GitHub"
+           )
+
+    assert has_element?(view, ~s(article[data-project="jira"]), "Matheus Xavier")
+
+    assert has_element?(
+             view,
+             ~s(article[data-project="hermex"] a[href="https://github.com/ArthurEstevaum/hermex"]),
+             "Ver no GitHub"
+           )
+
+    assert has_element?(view, ~s(article[data-project="jira"]), "Spring AI e OpenFeign")
   end
 
   test "hreflang para os três idiomas" do
