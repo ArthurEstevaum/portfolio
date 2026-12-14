@@ -56,7 +56,7 @@ defmodule PortfolioWeb.HomeLiveTest do
 
   test "cabeçalho tem contador de presença e não tem atalhos ⌘K" do
     {:ok, view, html} = live(build_conn(), "/pt")
-    assert has_element?(view, ~s([data-presence-count="0"]))
+    assert has_element?(view, "[data-presence-count]")
     refute html =~ "⌘K"
   end
 

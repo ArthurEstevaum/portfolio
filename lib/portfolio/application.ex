@@ -14,6 +14,7 @@ defmodule Portfolio.Application do
        repos: Application.fetch_env!(:portfolio, :ecto_repos), skip: skip_migrations?()},
       {DNSCluster, query: Application.get_env(:portfolio, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Portfolio.PubSub},
+      PortfolioWeb.Presence,
       # Start a worker by calling: Portfolio.Worker.start_link(arg)
       # {Portfolio.Worker, arg},
       # Start to serve requests, typically the last entry

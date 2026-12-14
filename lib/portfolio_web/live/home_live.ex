@@ -4,14 +4,19 @@ defmodule PortfolioWeb.HomeLive do
   import PortfolioWeb.Components.Site
 
   alias Portfolio.{Content, RecifeTime}
+  alias PortfolioWeb.Presence
 
   # Gravura opcional por projeto (o card do artboard só tem figura no primeiro).
   @project_figures %{"beholder" => "neuville-vinte-mil-leguas-nemo-no-leme-1871-limpa"}
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(_params, session, socket) do
     locale = socket.assigns.locale
-    if connected?(socket), do: schedule_tick()
+
+    if connected?(socket) do
+      schedule_tick()
+      Presence.join(session["visitor_id"])
+    end
 
     {:ok,
      assign(socket,
@@ -19,6 +24,7 @@ defmodule PortfolioWeb.HomeLive do
        projects: Content.projects(locale),
        now: split_now(Content.now(locale)),
        clock: clock(),
+       presence_count: Presence.count(),
        cv_path: cv_path(locale),
        project_figures: @project_figures
      )}
@@ -30,6 +36,10 @@ defmodule PortfolioWeb.HomeLive do
   end
 
   @impl true
+  def handle_info(%{event: "presence_diff"}, socket) do
+    {:noreply, assign(socket, :presence_count, Presence.count())}
+  end
+
   def handle_info(:tick, socket) do
     schedule_tick()
     {:noreply, assign(socket, :clock, clock())}
