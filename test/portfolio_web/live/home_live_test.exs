@@ -51,7 +51,11 @@ defmodule PortfolioWeb.HomeLiveTest do
              "Ver no GitHub"
            )
 
-    assert has_element?(view, ~s(article[data-project="jira"]), "Matheus Xavier")
+    assert has_element?(
+             view,
+             ~s(article[data-project="jira"] a[href="https://github.com/mxs2"]),
+             "Matheus Xavier"
+           )
 
     assert has_element?(
              view,
