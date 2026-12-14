@@ -15,6 +15,7 @@ defmodule Portfolio.Application do
       {DNSCluster, query: Application.get_env(:portfolio, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Portfolio.PubSub},
       PortfolioWeb.Presence,
+      Portfolio.Logbook.RateLimiter,
       # Start a worker by calling: Portfolio.Worker.start_link(arg)
       # {Portfolio.Worker, arg},
       # Start to serve requests, typically the last entry
