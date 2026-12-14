@@ -1,0 +1,94 @@
+defmodule PortfolioWeb.HomeLiveTest do
+  use PortfolioWeb.ConnCase, async: true
+
+  import Phoenix.LiveViewTest
+
+  test "home em pt mostra seções e projetos", %{conn: conn} do
+    {:ok, _v, html} = live(conn, "/pt")
+    for id <- ~w(sobre projetos estante agora diario contato), do: assert(html =~ ~s(id="#{id}"))
+    assert html =~ "Construo backends em Elixir que aguentam o tranco."
+    assert html =~ "deploy com Nix"
+  end
+
+  test "projetos em pt aparecem com numeração romana, sem marca de fallback" do
+    {:ok, view, _html} = live(build_conn(), "/pt")
+
+    for {id, roman} <- [
+          {"beholder", "I."},
+          {"gravador", "II."},
+          {"kmp", "III."},
+          {"hermex", "IV."}
+        ] do
+      assert has_element?(view, ~s(article[data-project="#{id}"]), roman)
+    end
+
+    refute has_element?(view, ~s([data-fallback="true"]))
+  end
+
+  test "home em et mostra aviso de fallback no projeto sem tradução" do
+    {:ok, _v, html} = live(build_conn(), "/et")
+    assert html =~ ~s(data-fallback="true")
+  end
+
+  test "home em en traduz a interface e marca só os projetos sem tradução" do
+    {:ok, view, html} = live(build_conn(), "/en")
+    assert html =~ "I build backends in Elixir that can take the heat."
+    refute has_element?(view, ~s(article[data-project="beholder"][data-fallback="true"]))
+    assert has_element?(view, ~s(article[data-project="gravador"][data-fallback="true"]))
+  end
+
+  test "hreflang para os três idiomas" do
+    html = build_conn() |> get("/en") |> html_response(200)
+    for l <- ~w(pt en et), do: assert(html =~ ~s(hreflang="#{l}"))
+  end
+
+  test "<html lang> segue o locale" do
+    assert build_conn() |> get("/et") |> html_response(200) =~ ~s(<html lang="et")
+    assert build_conn() |> get("/pt") |> html_response(200) =~ ~s(<html lang="pt")
+  end
+
+  test "seletor de idioma troca o prefixo mantendo o caminho" do
+    {:ok, view, _html} = live(build_conn(), "/pt")
+    assert has_element?(view, ~s(a[href="/en"][hreflang="en"]))
+    assert has_element?(view, ~s(a[href="/et"][hreflang="et"]))
+    assert has_element?(view, ~s(a[href="/pt"][aria-current="true"]))
+  end
+
+  test "cabeçalho tem contador de presença e não tem atalhos ⌘K" do
+    {:ok, view, html} = live(build_conn(), "/pt")
+    assert has_element?(view, ~s([data-presence-count="0"]))
+    refute html =~ "⌘K"
+  end
+
+  test "hero mostra coordenadas com a hora de Recife" do
+    {:ok, _view, html} = live(build_conn(), "/pt")
+    assert html =~ ~r/8°03′S · 34°54′O · Recife, \d{2}:\d{2}/
+  end
+
+  test "relógio atualiza no tick" do
+    {:ok, view, _html} = live(build_conn(), "/en")
+    send(view.pid, :tick)
+    assert render(view) =~ ~r/8°03′S · 34°54′W · Recife, \d{2}:\d{2}/
+  end
+
+  test "saudação usa o hook Greeting" do
+    {:ok, view, _html} = live(build_conn(), "/pt")
+    assert has_element?(view, ~s([phx-hook="Greeting"]))
+  end
+
+  test "agora vem do now.md do idioma" do
+    {:ok, _view, html} = live(build_conn(), "/pt")
+    assert html =~ "Estudando OTP e sistemas distribuídos"
+    assert html =~ "Trilha de trabalho"
+  end
+
+  test "gravuras usam webp com srcset" do
+    {:ok, _view, html} = live(build_conn(), "/pt")
+    assert html =~ ~r/srcset="[^"]+\.webp 640w, [^"]+-1280\.webp \d+w"/
+  end
+
+  test "links de currículo usam o PDF do idioma ou o EN" do
+    {:ok, view, _html} = live(build_conn(), "/et")
+    assert has_element?(view, ~s(a[href="/cv/cv-en.pdf"]))
+  end
+end
