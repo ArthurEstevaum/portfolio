@@ -7,6 +7,10 @@
 # General application configuration
 import Config
 
+config :portfolio, PortfolioWeb.Gettext,
+  default_locale: "en",
+  locales: ~w(pt en et)
+
 config :portfolio,
   ecto_repos: [Portfolio.Repo],
   generators: [timestamp_type: :utc_datetime]

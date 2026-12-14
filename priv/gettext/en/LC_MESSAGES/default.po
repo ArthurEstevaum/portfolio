@@ -1,0 +1,5 @@
+## Textos da interface. Preenchidos nas tarefas seguintes.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"

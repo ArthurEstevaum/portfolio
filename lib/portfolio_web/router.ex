@@ -10,6 +10,10 @@ defmodule PortfolioWeb.Router do
     plug :put_secure_browser_headers
   end
 
+  pipeline :locale do
+    plug PortfolioWeb.Plugs.Locale
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end
@@ -17,7 +21,16 @@ defmodule PortfolioWeb.Router do
   scope "/", PortfolioWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    get "/", RedirectController, :root
+  end
+
+  scope "/:locale", PortfolioWeb do
+    pipe_through [:browser, :locale]
+
+    live_session :default, on_mount: {PortfolioWeb.Plugs.Locale, :put_locale} do
+      live "/", HomeLive
+      live "/diario", LogbookLive
+    end
   end
 
   # Other scopes may use custom stacks.
