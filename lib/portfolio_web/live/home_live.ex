@@ -1,13 +1,16 @@
 defmodule PortfolioWeb.HomeLive do
   use PortfolioWeb, :live_view
 
-  import PortfolioWeb.Components.Site
+  import PortfolioWeb.Components.{Site, Stamps}
 
-  alias Portfolio.{Content, RecifeTime}
+  alias Portfolio.{Content, Logbook, RecifeTime}
+  alias Portfolio.Logbook.Kinds
   alias PortfolioWeb.Presence
 
   # Gravura opcional por projeto (o card do artboard só tem figura no primeiro).
   @project_figures %{"beholder" => "neuville-vinte-mil-leguas-nemo-no-leme-1871-limpa"}
+
+  @recent_stamps 4
 
   @impl true
   def mount(_params, session, socket) do
@@ -16,7 +19,16 @@ defmodule PortfolioWeb.HomeLive do
     if connected?(socket) do
       schedule_tick()
       Presence.join(session["visitor_id"])
+      Phoenix.PubSub.subscribe(Portfolio.PubSub, "logbook")
     end
+
+    recent = Logbook.recent(@recent_stamps)
+
+    socket =
+      socket
+      |> assign(visitor: visitor(session), stamped?: false, kinds: Kinds.all())
+      |> assign(:any_stamps?, recent != [])
+      |> stream(:stamps, recent)
 
     {:ok,
      assign(socket,
@@ -36,6 +48,23 @@ defmodule PortfolioWeb.HomeLive do
   end
 
   @impl true
+  def handle_event("stamp", %{"kind" => kind}, socket) do
+    case Logbook.stamp(socket.assigns.visitor, kind) do
+      # O próprio carimbo chega pelo broadcast, como para os outros visitantes.
+      {:ok, _stamp} -> {:noreply, assign(socket, :stamped?, true)}
+      {:error, :already_stamped_today} -> {:noreply, assign(socket, :stamped?, true)}
+      {:error, %Ecto.Changeset{}} -> {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_info({:new_stamp, stamp}, socket) do
+    {:noreply,
+     socket
+     |> assign(:any_stamps?, true)
+     |> stream_insert(:stamps, stamp, at: 0, limit: @recent_stamps)}
+  end
+
   def handle_info(%{event: "presence_diff"}, socket) do
     {:noreply, assign(socket, :presence_count, Presence.count())}
   end
@@ -43,6 +72,16 @@ defmodule PortfolioWeb.HomeLive do
   def handle_info(:tick, socket) do
     schedule_tick()
     {:noreply, assign(socket, :clock, clock())}
+  end
+
+  # O IP fica só na memória do processo (assigns), nunca é renderizado.
+  defp visitor(session) do
+    %{
+      id: session["visitor_id"],
+      ip: session["ip"],
+      city: session["city"],
+      country: session["country"]
+    }
   end
 
   # Relógio de Recife atualizado a cada minuto, alinhado à virada do minuto.

@@ -146,7 +146,25 @@
   <section id="diario" class="logbook-section">
     <header class="section-head">
       <h2>{gettext("Logbook")}</h2>
+      <p class="section-sub">
+        {gettext("Leave a stamp. It shows up here right away for everyone on the page.")}
+      </p>
     </header>
+
+    <div class="logbook-home">
+      <.stamp_picker kinds={@kinds} disabled={@stamped?} />
+      <div class="logbook-recent">
+        <p :if={!@any_stamps?} class="stamps-empty">
+          {gettext("No stamps yet. Be the first!")}
+        </p>
+        <div id="recent-stamps" class="stamp-grid" phx-update="stream">
+          <.stamp :for={{dom_id, s} <- @streams.stamps} id={dom_id} stamp={s} />
+        </div>
+        <.link navigate={"/#{@locale}/diario"} class="logbook-more">
+          {gettext("see the full logbook")} →
+        </.link>
+      </div>
+    </div>
   </section>
 
   <section id="contato" class="contact">

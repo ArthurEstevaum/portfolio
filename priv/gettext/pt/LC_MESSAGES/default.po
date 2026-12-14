@@ -12,12 +12,12 @@ msgid_plural "%{count} people here now"
 msgstr[0] "%{count} pessoa aqui agora"
 msgstr[1] "%{count} pessoas aqui agora"
 
-#: lib/portfolio_web/live/home_live.html.heex:11
+#: lib/portfolio_web/live/home_live.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "8°03′S · 34°54′W · Recife, %{time}"
 msgstr "8°03′S · 34°54′O · Recife, %{time}"
 
-#: lib/portfolio_web/live/home_live.html.heex:49
+#: lib/portfolio_web/live/home_live.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr "Sobre"
@@ -38,12 +38,12 @@ msgstr "Tentando reconectar"
 msgid "Back to top"
 msgstr "Voltar ao topo"
 
-#: lib/portfolio_web/live/home_live.ex:18
+#: lib/portfolio_web/live/home_live.ex:35
 #, elixir-autogen, elixir-format
 msgid "Backend developer in Elixir"
 msgstr "Dev backend em Elixir"
 
-#: lib/portfolio_web/live/home_live.html.heex:157
+#: lib/portfolio_web/live/home_live.html.heex:180
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr "Currículo (PDF)"
@@ -53,42 +53,42 @@ msgstr "Currículo (PDF)"
 msgid "Contact"
 msgstr "Contato"
 
-#: lib/portfolio_web/live/home_live.html.heex:63
+#: lib/portfolio_web/live/home_live.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "Download CV (PDF)"
 msgstr "Baixar currículo (PDF)"
 
-#: lib/portfolio_web/live/home_live.html.heex:112
+#: lib/portfolio_web/live/home_live.html.heex:117
 #, elixir-autogen, elixir-format
 msgid "Engraving by Neuville: Captain Nemo at the helm"
 msgstr "Gravura de Neuville: o capitão Nemo ao leme"
 
-#: lib/portfolio_web/live/home_live.html.heex:37
+#: lib/portfolio_web/live/home_live.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Engraving by Riou: the raft on the underground sea"
 msgstr "Gravura de Riou: a jangada no mar subterrâneo"
 
-#: lib/portfolio_web/live/home_live.html.heex:44
+#: lib/portfolio_web/live/home_live.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Fig. 1 — Riou, Journey to the Centre of the Earth (1867)"
 msgstr "Fig. 1 — Riou, Viagem ao centro da Terra (1867)"
 
-#: lib/portfolio_web/live/home_live.html.heex:56
+#: lib/portfolio_web/live/home_live.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Here are the projects I've built, what I'm reading and what I still want to learn."
 msgstr "Aqui estão os projetos que construí, o que estou lendo e o que ainda quero aprender."
 
-#: lib/portfolio_web/live/home_live.html.heex:17
+#: lib/portfolio_web/live/home_live.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "I build backends in Elixir that can take the heat."
 msgstr "Construo backends em Elixir que aguentam o tranco."
 
-#: lib/portfolio_web/live/home_live.html.heex:151
+#: lib/portfolio_web/live/home_live.html.heex:174
 #, elixir-autogen, elixir-format
 msgid "I reply fast!"
 msgstr "respondo rápido!"
 
-#: lib/portfolio_web/live/home_live.html.heex:51
+#: lib/portfolio_web/live/home_live.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "I'm Estevão, a backend developer in Recife. I spend most of my time with Elixir, Phoenix and OTP: I'm architecting an event-driven multi-tenant ERP and studying distributed systems in depth."
 msgstr "Sou o Estevão, dev backend em Recife. Passo a maior parte do tempo com Elixir, Phoenix e OTP: arquiteto um ERP multi-tenant movido a eventos e estudo sistemas distribuídos a fundo."
@@ -103,24 +103,26 @@ msgstr "IM Fell, EB Garamond e La Belle Aurore · gravuras de domínio público"
 msgid "Language"
 msgstr "Idioma"
 
-#: lib/portfolio_web/live/home_live.html.heex:143
+#: lib/portfolio_web/live/home_live.html.heex:148
+#: lib/portfolio_web/live/logbook_live.ex:21
+#: lib/portfolio_web/live/logbook_live.ex:72
 #, elixir-autogen, elixir-format
 msgid "Logbook"
 msgstr "Diário de bordo"
 
 #: lib/portfolio_web/components/site.ex:59
-#: lib/portfolio_web/live/home_live.html.heex:122
+#: lib/portfolio_web/live/home_live.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Off the clock"
 msgstr "Fora do expediente"
 
-#: lib/portfolio_web/live/home_live.html.heex:150
+#: lib/portfolio_web/live/home_live.html.heex:173
 #, elixir-autogen, elixir-format
 msgid "Open to Elixir roles."
 msgstr "Aberto a vagas em Elixir."
 
 #: lib/portfolio_web/components/site.ex:58
-#: lib/portfolio_web/live/home_live.html.heex:74
+#: lib/portfolio_web/live/home_live.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "Projects"
 msgstr "Projetos"
@@ -130,12 +132,12 @@ msgstr "Projetos"
 msgid "Sections"
 msgstr "Seções"
 
-#: lib/portfolio_web/live/home_live.html.heex:62
+#: lib/portfolio_web/live/home_live.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "See projects"
 msgstr "Ver projetos"
 
-#: lib/portfolio_web/live/home_live.html.heex:148
+#: lib/portfolio_web/live/home_live.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "Shall we talk?"
 msgstr "Vamos conversar?"
@@ -160,18 +162,18 @@ msgstr "fechar"
 msgid "made with Phoenix LiveView · deployed with Nix"
 msgstr "feito com Phoenix LiveView · deploy com Nix"
 
-#: lib/portfolio_web/live/home_live.html.heex:96
-#: lib/portfolio_web/live/home_live.html.heex:128
+#: lib/portfolio_web/live/home_live.html.heex:101
+#: lib/portfolio_web/live/home_live.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "not translated yet"
 msgstr "ainda não traduzido"
 
-#: lib/portfolio_web/live/home_live.html.heex:84
+#: lib/portfolio_web/live/home_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "what I've built so far"
 msgstr "o que construí até agora"
 
-#: lib/portfolio_web/live/home_live.html.heex:20
+#: lib/portfolio_web/live/home_live.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "↑ my favourite stack"
 msgstr "↑ minha stack favorita"
@@ -181,3 +183,104 @@ msgstr "↑ minha stack favorita"
 msgctxt "nav"
 msgid "Logbook"
 msgstr "Diário"
+
+#: lib/portfolio_web/components/stamps.ex:70
+#, elixir-autogen, elixir-format
+msgid "Anchor"
+msgstr "Âncora"
+
+#: lib/portfolio_web/components/stamps.ex:72
+#, elixir-autogen, elixir-format
+msgid "Balloon"
+msgstr "Balão"
+
+#: lib/portfolio_web/components/stamps.ex:71
+#, elixir-autogen, elixir-format
+msgid "Compass"
+msgstr "Bússola"
+
+#: lib/portfolio_web/components/stamps.ex:74
+#, elixir-autogen, elixir-format
+msgid "Diving bell"
+msgstr "Sino de mergulho"
+
+#: lib/portfolio_web/components/stamps.ex:75
+#, elixir-autogen, elixir-format
+msgid "Ice yacht"
+msgstr "Iate de gelo"
+
+#: lib/portfolio_web/live/home_live.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Leave a stamp. It shows up here right away for everyone on the page."
+msgstr "Deixe um carimbo. Ele aparece aqui na hora pra todo mundo que estiver na página."
+
+#: lib/portfolio_web/components/stamps.ex:77
+#, elixir-autogen, elixir-format
+msgid "Nautilus"
+msgstr "Náutilus"
+
+#: lib/portfolio_web/live/home_live.html.heex:158
+#: lib/portfolio_web/live/logbook_live.ex:78
+#, elixir-autogen, elixir-format
+msgid "No stamps yet. Be the first!"
+msgstr "Nenhum carimbo ainda. Seja o primeiro!"
+
+#: lib/portfolio_web/components/stamps.ex:73
+#, elixir-autogen, elixir-format
+msgid "Octopus"
+msgstr "Polvo"
+
+#: lib/portfolio_web/live/logbook_live.ex:87
+#, elixir-autogen, elixir-format
+msgid "Pages"
+msgstr "Páginas"
+
+#: lib/portfolio_web/components/stamps.ex:48
+#, elixir-autogen, elixir-format
+msgid "Pick a stamp for the logbook:"
+msgstr "Escolha um carimbo para o diário:"
+
+#: lib/portfolio_web/components/stamps.ex:47
+#, elixir-autogen, elixir-format
+msgid "Stamp recorded. Come back tomorrow!"
+msgstr "Carimbo registrado. Volte amanhã!"
+
+#: lib/portfolio_web/components/stamps.ex:76
+#, elixir-autogen, elixir-format
+msgid "Steam elephant"
+msgstr "Elefante a vapor"
+
+#: lib/portfolio_web/components/stamps.ex:84
+#, elixir-autogen, elixir-format
+msgid "a traveller from %{city} passed by at %{time}"
+msgstr "um viajante de %{city} passou por aqui às %{time}"
+
+#: lib/portfolio_web/components/stamps.ex:83
+#, elixir-autogen, elixir-format
+msgid "a traveller from somewhere…"
+msgstr "um viajante de algum lugar…"
+
+#: lib/portfolio_web/live/logbook_live.ex:94
+#, elixir-autogen, elixir-format
+msgid "back to the home page"
+msgstr "voltar à página inicial"
+
+#: lib/portfolio_web/live/logbook_live.ex:74
+#, elixir-autogen, elixir-format
+msgid "every stamp left by visitors, day by day (Recife time)"
+msgstr "todos os carimbos deixados pelos visitantes, dia a dia (hora de Recife)"
+
+#: lib/portfolio_web/live/logbook_live.ex:89
+#, elixir-autogen, elixir-format
+msgid "newer"
+msgstr "mais recentes"
+
+#: lib/portfolio_web/live/logbook_live.ex:92
+#, elixir-autogen, elixir-format
+msgid "older"
+msgstr "mais antigos"
+
+#: lib/portfolio_web/live/home_live.html.heex:164
+#, elixir-autogen, elixir-format
+msgid "see the full logbook"
+msgstr "ver diário completo"
