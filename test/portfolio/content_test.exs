@@ -5,7 +5,7 @@ defmodule Portfolio.ContentTest do
   alias Portfolio.Content.Entry
 
   test "projetos em pt vêm na ordem do front matter" do
-    assert Enum.map(Content.projects("pt"), & &1.id) == ~w(beholder gravador kmp hermex)
+    assert Enum.map(Content.projects("pt"), & &1.id) == ~w(beholder hermex jira)
     assert Enum.all?(Content.projects("pt"), &(not &1.fallback?))
   end
 
@@ -13,16 +13,22 @@ defmodule Portfolio.ContentTest do
     [b | rest] = Content.projects("et")
     assert b.id == "beholder"
     assert b.fallback? and b.locale == "en"
-    assert Enum.all?(rest, &(&1.fallback? and &1.locale == "pt"))
-    assert Enum.map([b | rest], & &1.id) == ~w(beholder gravador kmp hermex)
+    assert Enum.all?(rest, &(&1.fallback? and &1.locale == "en"))
+    assert Enum.map([b | rest], & &1.id) == ~w(beholder hermex jira)
   end
 
   test "entradas trazem campos do front matter e HTML renderizado" do
     %Entry{} = b = hd(Content.projects("pt"))
     assert b.title == "Beholder"
-    assert b.status == "beta em breve"
+    assert b.status == "demo aberta"
     assert b.note == "o maior até agora!"
     assert "Elixir" in b.tags
+
+    assert b.links == [
+             %{label: "Conhecer o Beholder", url: "https://beholder.app.br"},
+             %{label: "Ver a demo", url: "https://demo.beholder.app.br"}
+           ]
+
     assert b.order == 1
     assert b.body_html =~ "<p>"
   end

@@ -395,6 +395,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .project-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin-top: 10px; }
 .tags { font-variant: small-caps; letter-spacing: 0.06em; font-size: 16px; color: var(--ink-muted); }
 .project-meta .margin-note { display: inline-block; transform: rotate(-3deg); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.project-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-variant: small-caps; letter-spacing: 0.06em; font-size: 17px;
+  color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.project-link:hover { text-decoration-thickness: 2px; }
+.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .fallback-note {
   display: inline-block;
   margin: 0 0 8px;

@@ -2,7 +2,19 @@ defmodule Portfolio.Content.Entry do
   @moduledoc "Entrada de conteúdo em Markdown (projeto ou 'agora') de um idioma."
 
   @enforce_keys [:id, :locale, :title]
-  defstruct [:id, :locale, :title, :status, :note, :body_html, :order, tags: [], fallback?: false]
+  # `links`: [%{label: String.t(), url: String.t()}] exibidos no card do projeto.
+  defstruct [
+    :id,
+    :locale,
+    :title,
+    :status,
+    :note,
+    :body_html,
+    :order,
+    tags: [],
+    links: [],
+    fallback?: false
+  ]
 
   @type t :: %__MODULE__{}
 

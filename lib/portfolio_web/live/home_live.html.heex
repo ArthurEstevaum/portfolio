@@ -110,6 +110,17 @@
           <span class="tags">{Enum.join(p.tags, " · ")}</span>
           <span :if={p.note not in [nil, ""]} class="margin-note">{p.note}</span>
         </div>
+        <div :if={p.links != []} class="project-links">
+          <a
+            :for={link <- p.links}
+            href={link.url}
+            class="project-link"
+            target="_blank"
+            rel="noopener"
+          >
+            {link.label} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
       <figure :if={@project_figures[p.id]} class="project-figure">
         <.engraving
