@@ -26,9 +26,12 @@ config :portfolio, PortfolioWeb.Endpoint,
   pubsub_server: Portfolio.PubSub,
   live_view: [signing_salt: "BIvSmGDF"]
 
-# Configure esbuild (the version is required)
+# Configure esbuild (the version is required). The version matches the
+# esbuild from nixpkgs; `nix develop` and the Nix build point MIX_ESBUILD_PATH
+# at that binary, so nothing is downloaded.
 config :esbuild,
-  version: "0.25.4",
+  version: "0.27.2",
+  path: System.get_env("MIX_ESBUILD_PATH"),
   portfolio: [
     args:
       ~w(js/app.js --bundle --format=esm --splitting --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
@@ -36,9 +39,11 @@ config :esbuild,
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
   ]
 
-# Configure tailwind (the version is required)
+# Configure tailwind (the version is required). Same as esbuild: matches
+# nixpkgs' tailwindcss_4, located through MIX_TAILWIND_PATH.
 config :tailwind,
-  version: "4.1.7",
+  version: "4.3.5",
+  path: System.get_env("MIX_TAILWIND_PATH"),
   portfolio: [
     args: ~w(
       --input=assets/css/app.css

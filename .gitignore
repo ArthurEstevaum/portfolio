@@ -45,3 +45,7 @@ npm-debug.log
 
 .nix-mix/
 .nix-hex/
+
+# nix build output
+/result
+/result-*
