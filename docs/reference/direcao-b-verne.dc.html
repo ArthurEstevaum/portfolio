@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio — Diário de bordo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EDE0}
+a{color:#2A2119}a:hover{color:#5B2F7A}
+</style>
+</helmet>
+<div style="background:#F4EDE0;color:#2A2119;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;min-height:100vh;padding:32px 20px;box-sizing:border-box">
+<div style="position:relative;max-width:1080px;margin:0 auto;padding:36px 48px 64px;border:1px solid #2A2119;outline:1px solid #2A2119;outline-offset:6px;box-sizing:border-box">
+
+<svg width="150" height="150" viewBox="0 0 150 150" style="position:absolute;right:40px;top:150px;opacity:.16;pointer-events:none" aria-hidden="true"><circle cx="75" cy="75" r="58" fill="none" stroke="#6B4A2A" stroke-width="9" stroke-dasharray="120 6 60 4 200 8"/><circle cx="75" cy="75" r="50" fill="none" stroke="#6B4A2A" stroke-width="2"/></svg>
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid #2A2119">
+<a href="#topo" style="font-family:'IM Fell English',serif;font-size:34px;line-height:1;text-decoration:none">E<span style="color:{{accent}}">.</span></a>
+<nav style="display:flex;flex-wrap:wrap;gap:22px;font-variant:small-caps;letter-spacing:.06em;font-size:17px">
+<a href="#projetos" style="text-decoration:none">Projetos</a>
+<a href="#fora" style="text-decoration:none">Fora do expediente</a>
+<a href="#visitas" style="text-decoration:none">Livro de visitas</a>
+<a href="#contato" style="text-decoration:none">Contato</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+<a href="Typewriter.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;text-decoration:none;font-family:'Courier Prime',monospace;font-size:13px;color:#5E4E3C"><span style="padding:1px 6px;border:1px solid #2A2119;border-radius:3px">⌘K</span>atalhos</a>
+<div role="group" aria-label="Idioma" style="display:flex;gap:0">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="6"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="min-width:40px;min-height:44px;padding:0 4px;border:none;background:transparent;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:.08em;font-size:17px;cursor:pointer;{{l.style}}">{{l.code}}</button></sc-for>
+</div>
+</div>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-family:'Courier Prime',monospace;font-size:13px;color:#5E4E3C;border-bottom:1px solid #2A2119">
+<span style="display:inline-flex;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#2A2119" stroke-width="1"/><circle cx="20" cy="20" r="12" fill="none" stroke="#2A2119" stroke-width=".6"/><polygon points="20,2 23,20 20,38 17,20" fill="#2A2119"/><polygon points="2,20 20,17 38,20 20,23" fill="none" stroke="#2A2119" stroke-width="1"/><polygon points="20,2 23,20 17,20" fill="{{accent}}"/></svg>8°03′S · 34°54′O · Recife, {{time}}</span>
+<span>3 pessoas aqui agora</span>
+</div>
+
+<section id="topo" style="text-align:center;padding:60px 0 40px">
+<h1 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:116px;line-height:1">Estevão</h1>
+<p style="position:relative;display:inline-block;margin:18px auto 0;font-style:italic;font-size:28px;color:#3A2E22">Construo backends em <span style="position:relative;display:inline-block;padding:0 6px">Elixir<svg width="120" height="58" viewBox="0 0 120 58" style="position:absolute;left:-14px;top:-8px;width:calc(100% + 28px);height:58px;overflow:visible" preserveAspectRatio="none" aria-hidden="true"><path d="M14 30 C 8 12, 60 4, 100 10 C 122 14, 120 40, 96 48 C 66 56, 18 52, 8 38 C 2 28, 12 18, 30 14" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round"/></svg></span> que aguentam o tranco.</p>
+<div style="display:flex;justify-content:center;margin-top:6px"><span style="margin-left:220px;font-family:'La Belle Aurore',cursive;font-size:26px;color:{{accent}};transform:rotate(-4deg)">↑ minha stack favorita</span></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;max-width:420px">
+<span style="flex:1;height:1px;background:#2A2119"></span>
+<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="{{accent}}"/></svg>
+<span style="flex:1;height:1px;background:#2A2119"></span>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding:16px 0 56px;border-bottom:1px solid #2A2119">
+<figure style="flex:1 1 340px;margin:0;position:relative">
+<div style="padding:10px;border:1px solid #2A2119;background:#F4EDE0">
+<div style="height:360px;background:repeating-linear-gradient(135deg,#E6DAC4 0 2px,#F4EDE0 2px 7px);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;font-style:italic;font-size:16px;color:#4A3C2D">[gravura de domínio público, ex.: ilustração de Riou, 1864]</div>
+</div>
+<span style="position:absolute;left:-14px;top:-10px;width:70px;height:22px;background:rgba(214,196,160,.75);transform:rotate(-24deg)"></span>
+<span style="position:absolute;right:-14px;top:-10px;width:70px;height:22px;background:rgba(214,196,160,.75);transform:rotate(24deg)"></span>
+<figcaption style="margin-top:10px;text-align:center;font-variant:small-caps;letter-spacing:.06em;font-size:15px">Fig. 1 — [legenda da gravura]</figcaption>
+</figure>
+<div style="flex:999 1 420px;min-width:0">
+<p style="margin:0 0 10px;font-variant:small-caps;letter-spacing:.12em;font-size:16px;color:#5E4E3C">Sobre</p>
+<p style="margin:0;font-size:20px"><span style="float:left;font-family:'IM Fell English',serif;font-size:84px;line-height:.82;padding:6px 10px 0 0;color:{{accent}}">{{initial}}</span>{{greetingRest}} Sou o Estevão, dev backend em Recife. Passo a maior parte do tempo com Elixir, Phoenix e OTP: arquiteto um ERP multi-tenant movido a eventos e estudo sistemas distribuídos a fundo.</p>
+<p style="margin:18px 0 0;font-size:20px">Aqui estão os projetos que construí, o que estou lendo e o que ainda quero aprender.</p>
+<p style="margin:14px 0 0;font-family:'La Belle Aurore',cursive;font-size:44px;line-height:1.2;color:{{accent}};transform:rotate(-3deg);transform-origin:left">Estevão</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px">
+<a href="#projetos" style="display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:#2A2119;color:#F4EDE0;text-decoration:none;font-variant:small-caps;letter-spacing:.08em;font-size:18px">Ver projetos</a>
+<a href="#contato" style="display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid #2A2119;color:#2A2119;text-decoration:none;font-variant:small-caps;letter-spacing:.08em;font-size:18px">Baixar currículo (PDF)</a>
+</div>
+</div>
+</section>
+
+<blockquote style="margin:48px auto;max-width:560px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:26px;line-height:1.4">“There is a pleasure in the pathless woods.”<span style="display:block;margin-top:8px;font-family:'EB Garamond',serif;font-style:normal;font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:#5E4E3C">Byron, Childe Harold, IV</span></blockquote>
+
+<section id="projetos" style="padding-top:8px">
+<div style="text-align:center;margin-bottom:6px">
+<h2 style="display:inline-block;margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:54px">Projetos</h2>
+<svg width="200" height="14" viewBox="0 0 200 14" style="display:block;margin:-6px auto 0" aria-hidden="true"><path d="M4 8 C 24 2, 44 13, 66 7 S 108 2, 130 8 S 172 13, 196 5" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<p style="margin:0 0 30px;text-align:center;font-style:italic;color:#5E4E3C">estudos de caso, não só prints</p>
+<div style="display:flex;flex-direction:column">
+
+<article style="display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-top:1px solid #2A2119">
+<span style="flex:0 0 64px;font-family:'IM Fell English',serif;font-size:48px;line-height:1;color:{{accent}}">I.</span>
+<div style="flex:999 1 380px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:10px"><h3 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:32px">Beholder</h3><span style="flex:1;border-bottom:2px dotted #8A7A66"></span><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px">beta em breve</span></div>
+<p style="margin:8px 0 0">ERP para micro e pequeno varejo. Cuido da arquitetura: o serviço Elixir é a porta de entrada de tudo, os módulos conversam por eventos via Oban, o banco é multi-tenant em Postgres e um serviço .NET cuida do fiscal. Cerca de 100 mil linhas de Elixir.</p>
+<p style="margin:10px 0 0;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:#5E4E3C">Elixir · Phoenix LiveView · Oban · PostgreSQL · .NET</p>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:24px;margin-top:8px"><a href="#" style="font-style:italic;color:{{accent}}">Ler estudo de caso →</a><span style="font-family:'La Belle Aurore',cursive;font-size:24px;color:{{accent}};transform:rotate(-3deg)">o maior até agora!</span></div>
+</div>
+<div style="flex:0 1 200px;position:relative;height:140px;border:1px solid #2A2119;background:repeating-linear-gradient(135deg,#E6DAC4 0 2px,#F4EDE0 2px 7px);display:flex;align-items:center;justify-content:center;font-style:italic;font-size:14px;color:#4A3C2D;transform:rotate(2deg)">[Fig. 2 — gravura]<span style="position:absolute;left:50%;top:-9px;width:60px;height:18px;margin-left:-30px;background:rgba(214,196,160,.75);transform:rotate(-6deg)"></span></div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-top:1px solid #2A2119">
+<span style="flex:0 0 64px;font-family:'IM Fell English',serif;font-size:48px;line-height:1;color:{{accent}}">II.</span>
+<div style="flex:999 1 380px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:10px"><h3 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:32px">Gravador assinado</h3><span style="flex:1;border-bottom:2px dotted #8A7A66"></span><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px">PoC</span></div>
+<p style="margin:8px 0 0">Prova de autenticidade para áudio real: cada trecho gravado entra numa cadeia de hashes assinada. Functional core, imperative shell.</p>
+<p style="margin:10px 0 0;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:#5E4E3C">Elixir · criptografia</p>
+</div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-top:1px solid #2A2119">
+<span style="flex:0 0 64px;font-family:'IM Fell English',serif;font-size:48px;line-height:1;color:{{accent}}">III.</span>
+<div style="flex:999 1 380px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:10px"><h3 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:32px">KMP sem Android Studio</h3><span style="flex:1;border-bottom:2px dotted #8A7A66"></span><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px">open source</span></div>
+<p style="margin:8px 0 0">Flake Nix e scripts que trocam boa parte do fluxo do Android Studio por comandos simples no terminal.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:24px;margin-top:10px"><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:#5E4E3C">Nix · Kotlin Multiplatform</span><span style="font-family:'La Belle Aurore',cursive;font-size:24px;color:{{accent}};transform:rotate(-2deg)">adeus, Android Studio</span></div>
+</div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-top:1px solid #2A2119;border-bottom:1px solid #2A2119">
+<span style="flex:0 0 64px;font-family:'IM Fell English',serif;font-size:48px;line-height:1;color:{{accent}}">IV.</span>
+<div style="flex:999 1 380px;min-width:0">
+<div style="display:flex;align-items:baseline;gap:10px"><h3 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:32px">Hermex</h3><span style="flex:1;border-bottom:2px dotted #8A7A66"></span><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px">em construção</span></div>
+<p style="margin:8px 0 0">Meu laboratório em Rust: um projeto sem prazo para estudar baixo nível com calma.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:24px;margin-top:10px"><span style="font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:#5E4E3C">Rust</span><span style="font-family:'La Belle Aurore',cursive;font-size:24px;color:{{accent}};transform:rotate(-2deg)">sem pressa :)</span></div>
+</div>
+</article>
+</div>
+</section>
+
+<section id="fora" style="padding-top:64px">
+<div style="text-align:center;margin-bottom:6px"><h2 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:48px">Fora do expediente</h2></div>
+<p style="margin:0 0 30px;text-align:center;font-style:italic;color:#5E4E3C">clique num livro pra tirar da estante</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end">
+<div style="flex:999 1 560px;min-width:0;padding:16px 16px 0;background:#4A3122;border-radius:4px;box-shadow:inset 0 0 0 2px #5C3E2B,0 24px 30px -20px rgba(42,33,25,.6);box-sizing:border-box">
+<div style="height:256px;background:#2B1C14;box-shadow:inset 0 18px 24px -12px rgba(0,0,0,.7),inset 14px 0 18px -12px rgba(0,0,0,.55),inset -14px 0 18px -12px rgba(0,0,0,.55);display:flex;align-items:flex-end;gap:3px;padding:0 26px;overflow:hidden">
+<sc-for list="{{books}}" as="b" hint-placeholder-count="7"><button type="button" onClick="{{b.pick}}" aria-pressed="{{b.pressed}}" aria-label="{{b.label}}" style="position:relative;flex:0 0 auto;padding:0;border:none;border-radius:4px 4px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#E3C77E;transition:transform .25s ease;{{b.style}}"><span style="position:absolute;left:0;right:0;top:14px;height:2px;border-top:1px solid #C9A458;border-bottom:1px solid #C9A458"></span><span style="position:absolute;left:0;right:0;top:22px;height:1px;background:#C9A458"></span><span style="position:absolute;left:0;right:0;bottom:22px;height:1px;background:#C9A458"></span><span style="position:absolute;left:0;right:0;bottom:14px;height:2px;border-top:1px solid #C9A458;border-bottom:1px solid #C9A458"></span><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'IM Fell English',serif;font-size:13px;white-space:nowrap;max-height:66%;overflow:hidden">{{b.spine}}</span></button></sc-for>
+<svg width="90" height="150" viewBox="0 0 90 150" style="margin-left:auto" aria-hidden="true"><circle cx="45" cy="56" r="38" fill="#C9B58A"/><path d="M20 40 C30 34 34 46 44 42 C52 38 50 28 62 30 C70 32 74 44 70 52 C64 62 52 56 46 66 C40 76 30 72 24 64 C18 58 12 46 20 40Z" fill="#7C8F5E"/><path d="M50 74 C56 70 62 76 60 84 C56 90 48 86 50 74Z" fill="#7C8F5E"/><circle cx="45" cy="56" r="38" fill="none" stroke="#5C3E2B" stroke-width="2"/><path d="M45 12 A44 44 0 0 1 45 100" fill="none" stroke="#B08A3E" stroke-width="4"/><rect x="42" y="98" width="6" height="30" fill="#B08A3E"/><rect x="24" y="126" width="42" height="8" rx="2" fill="#B08A3E"/></svg>
+</div>
+<div style="height:22px;margin:0 -16px;background:#5C3E2B;border-top:3px solid #7A5338;border-radius:0 0 4px 4px"></div>
+</div>
+
+<div style="flex:1 1 260px;position:relative;padding:28px 24px 26px;background:#FBF4E4;box-shadow:0 10px 22px rgba(42,33,25,.18);transform:rotate(-2deg);clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,86% 95%,76% 100%,64% 96%,52% 100%,40% 95%,28% 100%,16% 96%,6% 100%,0 95%);box-sizing:border-box">
+<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:50%;top:6px;margin-left:-11px" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#B08A3E"/><circle cx="8" cy="8" r="3" fill="#E8D29A"/></svg>
+<p style="margin:10px 0 0;font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:#5E4E3C">fora da estante</p>
+<p style="margin:4px 0 0;font-family:'La Belle Aurore',cursive;font-size:30px;line-height:1.25;color:{{accent}}">{{pickedTitle}}</p>
+<p style="margin:6px 0 0;font-style:italic;font-size:18px">{{pickedAuthor}}</p>
+<p style="margin:10px 0 0;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:#5E4E3C">{{pickedStatus}}</p>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;margin-top:44px">
+<div style="flex:1 1 300px">
+<h3 style="margin:0 0 12px;font-family:'IM Fell English',serif;font-weight:400;font-size:28px;border-bottom:1px solid #2A2119;padding-bottom:6px">Agora</h3>
+<p style="margin:0 0 8px;font-family:'Courier Prime',monospace;font-size:13px;color:#5E4E3C">dezembro de 2026</p>
+<ul style="margin:0;padding-left:20px;font-size:18px;display:flex;flex-direction:column;gap:6px">
+<li>Lendo <em>Elixir in Action</em>, do Saša Jurić</li>
+<li>Estudando OTP e sistemas distribuídos</li>
+<li>Francês: do B1 rumo ao B2 <span style="font-family:'La Belle Aurore',cursive;font-size:20px;color:{{accent}}">presque !</span></li>
+<li>Italiano: começando</li>
+</ul>
+</div>
+<div style="flex:1 1 300px">
+<h3 style="margin:0 0 12px;font-family:'IM Fell English',serif;font-weight:400;font-size:28px;border-bottom:1px solid #2A2119;padding-bottom:6px">Trilha de trabalho</h3>
+<p style="margin:0;font-size:18px">Chopin pra pensar, ambient de fantasia pra ler e liquid DnB quando o foco precisa de ritmo.</p>
+</div>
+</div>
+</section>
+
+<section id="visitas" style="padding-top:72px">
+<div style="text-align:center;margin-bottom:6px"><h2 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:48px">Livro de visitas</h2></div>
+<p style="margin:0 0 34px;text-align:center;font-style:italic;color:#5E4E3C">Deixe um recado. Ele aparece aqui na hora pra todo mundo que estiver na página, via Phoenix PubSub.</p>
+<div style="display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start">
+<form style="flex:0 1 280px;position:relative;padding:34px 22px 30px;background:#FBF4E4;box-shadow:0 10px 22px rgba(42,33,25,.18);transform:rotate(-2.5deg);display:flex;flex-direction:column;gap:8px;clip-path:polygon(0 0,100% 0,100% 95%,92% 100%,82% 96%,70% 100%,58% 95%,46% 100%,34% 96%,22% 100%,10% 95%,0 100%);box-sizing:border-box">
+<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:50%;top:8px;margin-left:-11px" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="{{accent}}"/><circle cx="8" cy="8" r="3" fill="#FFFFFF" opacity=".5"/></svg>
+<label for="recado" style="font-family:'La Belle Aurore',cursive;font-size:26px;color:{{accent}}">Seu recado</label>
+<textarea id="recado" rows="3" placeholder="escreva aqui…" style="font-family:'La Belle Aurore',cursive;font-size:22px;line-height:34px;border:none;background:repeating-linear-gradient(transparent 0 33px,#CDBFA8 33px 34px);resize:none;outline:none;padding:0 4px;color:#2A2119"></textarea>
+<button type="button" style="align-self:flex-start;min-height:44px;padding:0 18px;border:none;background:#2A2119;color:#F4EDE0;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:.08em;font-size:17px;cursor:pointer">Prender no mural</button>
+</form>
+<div style="flex:0 1 230px;position:relative;height:210px;padding:40px 22px 22px;background:#EFE3C8;box-shadow:0 10px 22px rgba(42,33,25,.16);transform:rotate(2deg);box-sizing:border-box;clip-path:polygon(0 3%,8% 0,100% 0,100% 100%,0 100%)">
+<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:50%;top:8px;margin-left:-11px" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#B08A3E"/><circle cx="8" cy="8" r="3" fill="#E8D29A"/></svg>
+<p style="margin:0;font-family:'La Belle Aurore',cursive;font-size:22px;line-height:1.4;color:#4A3C2D">[recado de visitante]</p>
+</div>
+<div style="flex:0 1 230px;position:relative;height:190px;padding:40px 22px 22px;background:#F6ECD9;box-shadow:0 10px 22px rgba(42,33,25,.16);transform:rotate(-1deg);box-sizing:border-box">
+<svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:50%;top:8px;margin-left:-11px" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#8B2E1F"/><circle cx="8" cy="8" r="3" fill="#FFFFFF" opacity=".45"/></svg>
+<p style="margin:0;font-family:'La Belle Aurore',cursive;font-size:22px;line-height:1.4;color:#4A3C2D">[recado de visitante]</p>
+</div>
+</div>
+</section>
+
+<footer id="contato" style="margin-top:80px;padding-top:44px;border-top:1px solid #2A2119;text-align:center">
+<h2 style="margin:0;font-family:'IM Fell English',serif;font-weight:400;font-size:58px;line-height:1.1">Vamos conversar?</h2>
+<p style="margin:10px 0 0;font-style:italic;font-size:20px;color:#4A3C2D">Aberto a vagas em Elixir. <span style="font-family:'La Belle Aurore',cursive;font-style:normal;font-size:24px;color:{{accent}}">respondo rápido!</span></p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:26px;font-variant:small-caps;letter-spacing:.08em;font-size:18px">
+<a href="#">[seu e-mail]</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Currículo (PDF)</a>
+</div>
+<p style="margin:36px 0 0;font-family:'Courier Prime',monospace;font-size:12px;color:#5E4E3C">feito com Phoenix LiveView · deploy com Nix · IM Fell, EB Garamond e La Belle Aurore · gravuras de domínio público · /uses · /colofão</p>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B2F7A","options":["#5B2F7A","#8B2E1F","#1F4E5B","#2A2119"]},"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const s = this.state || {};
+      if (s.lang) return;
+      this.setState({ i: ((s.i || 0) + 1) % 6 });
+    }, 2600);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state || {};
+    const accent = this.props.accent ?? '#5B2F7A';
+    const langs = [['en', 'en', 'Hello!'], ['pt', 'pt', 'Olá!'], ['es', 'es', '¡Hola!'], ['fr', 'fr', 'Bonjour !'], ['it', 'it', 'Ciao!'], ['et', 'et', 'Tere!']];
+    const current = s.lang || 'pt';
+    const g = s.lang ? langs.find((l) => l[0] === s.lang)[2] : langs[(s.i || 0) % 6][2];
+    const langItems = langs.map(([id, code]) => ({
+      code,
+      pressed: id === current ? 'true' : 'false',
+      style: id === current ? 'color:' + accent + ';text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px' : 'color:#5E4E3C',
+      pick: () => this.setState({ lang: id }),
+    }));
+    const data = [
+      { id: 'mosq', spine: 'Os Três Mosqueteiros', title: 'Os Três Mosqueteiros', author: 'Alexandre Dumas', status: 'lido', h: 188, w: 44, c: '#5A1F1B' },
+      { id: 'verne', spine: 'Voyage au centre de la Terre', title: 'Voyage au centre de la Terre', author: 'Júlio Verne', status: 'lendo agora, em francês', h: 176, w: 40, c: '#1F3A2E' },
+      { id: 'eia', spine: 'Elixir in Action', title: 'Elixir in Action', author: 'Saša Jurić', status: 'lendo agora', h: 200, w: 48, c: accent },
+      { id: 'musset', spine: 'Musset', title: 'Alfred de Musset', author: 'poesia', status: 'na cabeceira', h: 160, w: 32, c: '#6B4A2A' },
+      { id: 'byron', spine: 'Byron', title: 'Lord Byron', author: 'poesia', status: 'na cabeceira', h: 180, w: 34, c: '#1C2B45' },
+      { id: 'alvares', spine: 'Álvares de Azevedo', title: 'Álvares de Azevedo', author: 'poesia', status: 'na cabeceira', h: 168, w: 38, c: '#3A2418' },
+      { id: 'vinicius', spine: 'Vinicius de Moraes', title: 'Vinicius de Moraes', author: 'poesia', status: 'na cabeceira', h: 156, w: 34, c: '#7A2E25', lean: true },
+    ];
+    const picked = s.book || 'verne';
+    const books = data.map((b) => {
+      const sel = b.id === picked;
+      const tf = sel ? 'translateY(-14px)' : (b.lean ? 'rotate(-9deg)' : 'none');
+      return {
+        spine: b.spine,
+        label: b.title + ', ' + b.author,
+        pressed: sel ? 'true' : 'false',
+        style: 'height:' + b.h + 'px;width:' + b.w + 'px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 30%,rgba(0,0,0,.05) 65%,rgba(0,0,0,.4)),' + b.c + ';transform:' + tf + ';transform-origin:bottom left;margin-left:' + (b.lean ? 18 : 0) + 'px;box-shadow:' + (sel ? '0 14px 16px -6px rgba(0,0,0,.6)' : 'none'),
+        pick: () => this.setState({ book: b.id }),
+      };
+    });
+    const p = data.find((b) => b.id === picked);
+    let time = '00:00';
+    try {
+      time = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Recife', hour: '2-digit', minute: '2-digit' }).format(new Date());
+    } catch (e) {}
+    const first = g.charAt(0) === '¡' ? 2 : 1;
+    return { accent, time, langs: langItems, books, initial: g.slice(0, first), greetingRest: g.slice(first), pickedTitle: p.title, pickedAuthor: p.author, pickedStatus: p.status };
+  }
+}
+</script>
+</body>
+</html>
