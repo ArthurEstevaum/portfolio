@@ -5,11 +5,7 @@ Em pull requests só roda o job `test`.
 
 ## 1. Repositório no GitHub e secrets
 
-1. Crie o repositório `ArthurEstevaum/portfolio` (privado ou público) e faça o push:
-   ```
-   git remote add origin git@github.com:ArthurEstevaum/portfolio.git
-   git push -u origin main
-   ```
+1. O repositório público `ArthurEstevaum/portfolio` já existe, com `main` e a branch de trabalho enviadas.
 2. Em Settings > Secrets and variables > Actions, crie:
    - `COOLIFY_WEBHOOK`: URL do webhook de deploy do recurso no Coolify (ver passo 3).
    - `COOLIFY_TOKEN`: token de API do Coolify (Keys & Tokens > API tokens).
@@ -24,7 +20,9 @@ Em pull requests só roda o job `test`.
 
 ## 3. Recurso "Docker Image" no Coolify
 
-- **Sem domínio gerado pelo Coolify e sem porta mapeada no host** (veja o aviso na seção 4): remova o domínio sslip.io/Traefik e deixe "Ports Mappings" vazio.
+- Crie o recurso no mesmo servidor do tunnel (o `cloudflared` roda como container no projeto Beholder ERP).
+- Domínio: `https://estevao.beholder.app.br`. Apague o domínio sslip.io que o Coolify gera sozinho.
+- "Ports Mappings" vazio: o Traefik do Coolify encaminha para a porta 4000 do container pela rede Docker; nada é publicado no host.
 - Image: `ghcr.io/arthurestevaum/portfolio`, tag `latest`.
 - Porta exposta: `4000`.
 - Volume persistente: destino `/data` (o container roda como uid 1000; o volume precisa ser gravável por esse uid).
@@ -42,9 +40,11 @@ Em pull requests só roda o job `test`.
 
 ## 4. Cloudflare
 
-> **AVISO: o container só pode ser alcançado pelo túnel da Cloudflare.** O app confia nos cabeçalhos `cf-connecting-ip`, `cf-ipcity` e `cf-ipcountry`. Se houver outro caminho até a porta 4000 (domínio gerado pelo Coolify como sslip.io/rota Traefik, ou mapeamento de porta no host), qualquer pessoa pode forjar esses cabeçalhos: burlar o limite diário de carimbos (IP falso) e escrever texto arbitrário na legenda dos carimbos (cidade/país). O app sanitiza cidade e país, mas o IP forjado não tem defesa.
+> **AVISO: o site só pode ser alcançado pelo túnel da Cloudflare.** O app confia nos cabeçalhos `cf-connecting-ip`, `cf-ipcity` e `cf-ipcountry`. Se alguém chegar ao Traefik sem passar pela Cloudflare (IP público da VPS nas portas 80/443, um domínio sslip.io, ou a porta 4000 publicada), pode forjar esses cabeçalhos: burlar o limite diário de carimbos (IP falso). O app sanitiza cidade e país, mas o IP forjado não tem defesa.
+>
+> Com o tunnel, a VPS não precisa de nenhuma porta de entrada aberta além do SSH. Bloqueie 80, 443 e 4000 vindas da internet **no firewall do provedor** (por exemplo, o Cloud Firewall da Hetzner). Não confie só no `ufw`: portas publicadas pelo Docker, como as 80/443 do Traefik, passam por fora das regras do `ufw`. Isso protege também o Beholder ERP e os outros apps do mesmo servidor.
 
-- Zero Trust > Networks > Tunnels: adicione um Public Hostname (`estevao.beholder.app.br`) apontando para o serviço do container, `http://<container>:4000`.
+- Zero Trust > Networks > Tunnels > (tunnel do Beholder) > Public Hostnames: adicione `estevao.beholder.app.br` com o mesmo serviço dos outros apps, `https://localhost:443` (o Traefik), copiando também as opções de TLS que os outros hostnames usam (por exemplo, "No TLS Verify" ou "Origin Server Name").
 - Rules > Transform Rules > Managed Transforms: ative "Add visitor location headers". Isso entrega `cf-ipcity` e `cf-ipcountry`; sem isso o carimbo mostra "algum lugar".
 - Network > WebSockets: ligado (necessário para o LiveView).
 - O app lê o IP do visitante em `cf-connecting-ip` (só para o limite diário, nunca gravado em disco).
@@ -55,7 +55,12 @@ Em pull requests só roda o job `test`.
 2. `https://estevao.beholder.app.br/pt` abre.
 3. No console do navegador, o LiveView conecta uma vez e não reconecta em loop (aba Network > WS com status 101).
 4. Ao carimbar o diário, o carimbo mostra a cidade real do visitante.
-5. Rodando localmente (sem cabeçalhos da Cloudflare), a página funciona e o carimbo mostra "algum lugar". Em produção, confirme que `http://<ip-da-vps>:4000` NÃO responde.
+5. Rodando localmente (sem cabeçalhos da Cloudflare), a página funciona e o carimbo mostra "algum lugar".
+6. De uma máquina fora da VPS, confirme que o Traefik não responde pelo IP público (os dois comandos devem falhar por timeout ou conexão recusada):
+   ```
+   curl -m 5 -sk --resolve estevao.beholder.app.br:443:<ip-da-vps> https://estevao.beholder.app.br/pt
+   curl -m 5 -s http://<ip-da-vps>:4000/pt
+   ```
 
 ## 6. Rollback
 
