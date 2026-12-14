@@ -91,4 +91,16 @@ defmodule PortfolioWeb.HomeLiveTest do
     {:ok, view, _html} = live(build_conn(), "/et")
     assert has_element?(view, ~s(a[href="/cv/cv-en.pdf"]))
   end
+
+  test "contato aponta para o GitHub e o LinkedIn reais" do
+    {:ok, view, _html} = live(build_conn(), "/pt")
+    assert has_element?(view, ~s(#contato a[href="https://github.com/ArthurEstevaum"]))
+
+    assert has_element?(
+             view,
+             ~s(#contato a[href="https://www.linkedin.com/in/arthur-estev%C3%A3o"])
+           )
+
+    assert has_element?(view, ~s(#contato a[href="/cv/cv-pt.pdf"]))
+  end
 end

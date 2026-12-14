@@ -5,7 +5,8 @@ defmodule PortfolioWeb.Components.SiteTest do
 
   alias PortfolioWeb.Components.Site
 
-  test "cv_path cai no EN quando só existe o EN" do
+  test "cv_path usa o PDF do idioma e cai no EN quando ele não existe" do
+    assert Site.cv_path("pt") == "/cv/cv-pt.pdf"
     assert Site.cv_path("et") == "/cv/cv-en.pdf"
     assert Site.cv_path("en") == "/cv/cv-en.pdf"
     assert Site.cv_path("../x") == "/cv/cv-en.pdf"
