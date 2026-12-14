@@ -122,11 +122,7 @@
     </article>
   </section>
 
-  <section id="estante" class="shelf-section">
-    <header class="section-head">
-      <h2>{gettext("Off the clock")}</h2>
-    </header>
-  </section>
+  <.bookshelf books={@books} picked={@picked} />
 
   <section id="agora" class="now" data-fallback={@now.entry.fallback? && "true"}>
     <p :if={@now.entry.fallback?} class="fallback-note now-fallback">

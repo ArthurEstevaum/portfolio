@@ -27,11 +27,14 @@ import topbar from "../vendor/topbar"
 import {Greeting} from "./hooks/greeting"
 import {Ring} from "./hooks/ring"
 
+// Stub: a Task 9 troca por assets/js/hooks/bookshelf3d.js.
+const Bookshelf3D = {mounted() {}}
+
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, Greeting, Ring},
+  hooks: {...colocatedHooks, Greeting, Ring, Bookshelf3D},
 })
 
 // Show progress bar on live navigation and form submits

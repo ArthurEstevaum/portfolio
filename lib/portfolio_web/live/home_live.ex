@@ -1,7 +1,7 @@
 defmodule PortfolioWeb.HomeLive do
   use PortfolioWeb, :live_view
 
-  import PortfolioWeb.Components.{Site, Stamps}
+  import PortfolioWeb.Components.{Bookshelf, Site, Stamps}
 
   alias Portfolio.{Content, Logbook, RecifeTime}
   alias Portfolio.Logbook.Kinds
@@ -38,7 +38,9 @@ defmodule PortfolioWeb.HomeLive do
        clock: clock(),
        presence_count: Presence.count(),
        cv_path: cv_path(locale),
-       project_figures: @project_figures
+       project_figures: @project_figures,
+       books: Content.books(locale),
+       picked: nil
      )}
   end
 
@@ -55,6 +57,19 @@ defmodule PortfolioWeb.HomeLive do
       {:error, :already_stamped_today} -> {:noreply, assign(socket, :stamped?, true)}
       {:error, %Ecto.Changeset{}} -> {:noreply, socket}
     end
+  end
+
+  def handle_event("pick_book", %{"id" => id}, socket) do
+    %{books: books, picked: picked} = socket.assigns
+
+    picked =
+      cond do
+        id == picked -> nil
+        Enum.any?(books, &(&1.id == id)) -> id
+        true -> picked
+      end
+
+    {:noreply, assign(socket, :picked, picked)}
   end
 
   @impl true

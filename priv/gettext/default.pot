@@ -49,7 +49,7 @@ msgstr ""
 msgid "Backend developer in Elixir"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:180
+#: lib/portfolio_web/live/home_live.html.heex:176
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr ""
@@ -89,7 +89,7 @@ msgstr ""
 msgid "I build backends in Elixir that can take the heat."
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:174
+#: lib/portfolio_web/live/home_live.html.heex:170
 #, elixir-autogen, elixir-format
 msgid "I reply fast!"
 msgstr ""
@@ -109,20 +109,20 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:148
+#: lib/portfolio_web/live/home_live.html.heex:144
 #: lib/portfolio_web/live/logbook_live.ex:21
 #: lib/portfolio_web/live/logbook_live.ex:72
 #, elixir-autogen, elixir-format
 msgid "Logbook"
 msgstr ""
 
+#: lib/portfolio_web/components/bookshelf.ex:29
 #: lib/portfolio_web/components/site.ex:59
-#: lib/portfolio_web/live/home_live.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Off the clock"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:173
+#: lib/portfolio_web/live/home_live.html.heex:169
 #, elixir-autogen, elixir-format
 msgid "Open to Elixir roles."
 msgstr ""
@@ -143,7 +143,7 @@ msgstr ""
 msgid "See projects"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:171
+#: lib/portfolio_web/live/home_live.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Shall we talk?"
 msgstr ""
@@ -169,7 +169,7 @@ msgid "made with Phoenix LiveView · deployed with Nix"
 msgstr ""
 
 #: lib/portfolio_web/live/home_live.html.heex:101
-#: lib/portfolio_web/live/home_live.html.heex:133
+#: lib/portfolio_web/live/home_live.html.heex:129
 #, elixir-autogen, elixir-format
 msgid "not translated yet"
 msgstr ""
@@ -215,7 +215,7 @@ msgstr ""
 msgid "Ice yacht"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:150
+#: lib/portfolio_web/live/home_live.html.heex:146
 #, elixir-autogen, elixir-format
 msgid "Leave a stamp. It shows up here right away for everyone on the page."
 msgstr ""
@@ -225,7 +225,7 @@ msgstr ""
 msgid "Nautilus"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:158
+#: lib/portfolio_web/live/home_live.html.heex:154
 #: lib/portfolio_web/live/logbook_live.ex:78
 #, elixir-autogen, elixir-format
 msgid "No stamps yet. Be the first!"
@@ -286,7 +286,18 @@ msgstr ""
 msgid "older"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:164
+#: lib/portfolio_web/live/home_live.html.heex:160
 #, elixir-autogen, elixir-format
 msgid "see the full logbook"
+msgstr ""
+
+#: lib/portfolio_web/components/bookshelf.ex:30
+#: lib/portfolio_web/components/bookshelf.ex:68
+#, elixir-autogen, elixir-format
+msgid "click a book to take it off the shelf"
+msgstr ""
+
+#: lib/portfolio_web/components/bookshelf.ex:62
+#, elixir-autogen, elixir-format
+msgid "off the shelf"
 msgstr ""
