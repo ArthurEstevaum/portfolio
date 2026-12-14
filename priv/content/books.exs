@@ -122,7 +122,7 @@ reading = %{"pt" => "lendo agora", "en" => "reading now"}
     id: "pragmatic",
     category: :technical,
     title: "The Pragmatic Programmer",
-    author: "Andrew Hunt e David Thomas",
+    author: "Andrew Hunt & David Thomas",
     height: 205,
     width: 50,
     color: "#1C2B45",

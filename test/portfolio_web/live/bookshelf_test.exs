@@ -74,7 +74,7 @@ defmodule PortfolioWeb.BookshelfTest do
     {:ok, v, _} = live(build_conn(), "/pt")
     v |> element(~s([data-shelf="technical"] button[data-book-id="pragmatic"])) |> render_click()
     assert has_element?(v, "#fora-da-estante", "The Pragmatic Programmer")
-    assert has_element?(v, "#fora-da-estante", "Andrew Hunt e David Thomas")
+    assert has_element?(v, "#fora-da-estante", "Andrew Hunt & David Thomas")
     assert has_element?(v, "#fora-da-estante .shelf-card-status", "lido")
   end
 
