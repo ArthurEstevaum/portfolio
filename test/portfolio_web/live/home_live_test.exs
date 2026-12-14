@@ -62,6 +62,15 @@ defmodule PortfolioWeb.HomeLiveTest do
     assert has_element?(view, ~s(article[data-project="jira"]), "Spring AI e OpenFeign")
   end
 
+  test "sobre e contato usam as frases novas, traduzidas em pt" do
+    {:ok, pt, _} = live(build_conn(), "/pt")
+    assert has_element?(pt, "#sobre", "Sou o Arthur Estevão, dev backend em Recife.")
+    assert has_element?(pt, "#contato", "Aberto a vagas de backend.")
+
+    {:ok, en, _} = live(build_conn(), "/en")
+    assert has_element?(en, "#contato", "Open to Backend roles.")
+  end
+
   test "hreflang para os três idiomas" do
     html = build_conn() |> get("/en") |> html_response(200)
     for l <- ~w(pt en et), do: assert(html =~ ~s(hreflang="#{l}"))

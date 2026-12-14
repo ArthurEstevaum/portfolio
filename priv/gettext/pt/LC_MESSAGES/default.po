@@ -43,7 +43,7 @@ msgstr "Voltar ao topo"
 msgid "Backend developer in Elixir"
 msgstr "Dev backend em Elixir"
 
-#: lib/portfolio_web/live/home_live.html.heex:182
+#: lib/portfolio_web/live/home_live.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr "Currículo (PDF)"
@@ -58,7 +58,7 @@ msgstr "Contato"
 msgid "Download CV (PDF)"
 msgstr "Baixar currículo (PDF)"
 
-#: lib/portfolio_web/live/home_live.html.heex:117
+#: lib/portfolio_web/live/home_live.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "Engraving by Neuville: Captain Nemo at the helm"
 msgstr "Gravura de Neuville: o capitão Nemo ao leme"
@@ -83,15 +83,10 @@ msgstr "Aqui estão os projetos que construí, o que estou lendo e o que ainda q
 msgid "I build backends in Elixir that can take the heat."
 msgstr "Construo backends em Elixir que aguentam o tranco."
 
-#: lib/portfolio_web/live/home_live.html.heex:170
+#: lib/portfolio_web/live/home_live.html.heex:181
 #, elixir-autogen, elixir-format
 msgid "I reply fast!"
 msgstr "respondo rápido!"
-
-#: lib/portfolio_web/live/home_live.html.heex:56
-#, elixir-autogen, elixir-format
-msgid "I'm Estevão, a backend developer in Recife. I spend most of my time with Elixir, Phoenix and OTP: I'm architecting an event-driven multi-tenant ERP and studying distributed systems in depth."
-msgstr "Sou o Estevão, dev backend em Recife. Passo a maior parte do tempo com Elixir, Phoenix e OTP: arquiteto um ERP multi-tenant movido a eventos e estudo sistemas distribuídos a fundo."
 
 #: lib/portfolio_web/components/site.ex:87
 #, elixir-autogen, elixir-format
@@ -103,7 +98,7 @@ msgstr "IM Fell, EB Garamond e La Belle Aurore · gravuras de domínio público"
 msgid "Language"
 msgstr "Idioma"
 
-#: lib/portfolio_web/live/home_live.html.heex:144
+#: lib/portfolio_web/live/home_live.html.heex:155
 #: lib/portfolio_web/live/logbook_live.ex:21
 #: lib/portfolio_web/live/logbook_live.ex:72
 #, elixir-autogen, elixir-format
@@ -115,11 +110,6 @@ msgstr "Diário de bordo"
 #, elixir-autogen, elixir-format
 msgid "Off the clock"
 msgstr "Fora do expediente"
-
-#: lib/portfolio_web/live/home_live.html.heex:169
-#, elixir-autogen, elixir-format
-msgid "Open to Elixir roles."
-msgstr "Aberto a vagas em Elixir."
 
 #: lib/portfolio_web/components/site.ex:58
 #: lib/portfolio_web/live/home_live.html.heex:79
@@ -137,7 +127,7 @@ msgstr "Seções"
 msgid "See projects"
 msgstr "Ver projetos"
 
-#: lib/portfolio_web/live/home_live.html.heex:167
+#: lib/portfolio_web/live/home_live.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "Shall we talk?"
 msgstr "Vamos conversar?"
@@ -163,7 +153,7 @@ msgid "made with Phoenix LiveView · deployed with Nix"
 msgstr "feito com Phoenix LiveView · deploy com Nix"
 
 #: lib/portfolio_web/live/home_live.html.heex:101
-#: lib/portfolio_web/live/home_live.html.heex:129
+#: lib/portfolio_web/live/home_live.html.heex:140
 #, elixir-autogen, elixir-format
 msgid "not translated yet"
 msgstr "ainda não traduzido"
@@ -209,7 +199,7 @@ msgstr "Sino de mergulho"
 msgid "Ice yacht"
 msgstr "Iate de gelo"
 
-#: lib/portfolio_web/live/home_live.html.heex:146
+#: lib/portfolio_web/live/home_live.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "Leave a stamp. It shows up here right away for everyone on the page."
 msgstr "Deixe um carimbo. Ele aparece aqui na hora pra todo mundo que estiver na página."
@@ -219,7 +209,7 @@ msgstr "Deixe um carimbo. Ele aparece aqui na hora pra todo mundo que estiver na
 msgid "Nautilus"
 msgstr "Náutilus"
 
-#: lib/portfolio_web/live/home_live.html.heex:154
+#: lib/portfolio_web/live/home_live.html.heex:165
 #: lib/portfolio_web/live/logbook_live.ex:78
 #, elixir-autogen, elixir-format
 msgid "No stamps yet. Be the first!"
@@ -280,33 +270,43 @@ msgstr "mais recentes"
 msgid "older"
 msgstr "mais antigos"
 
-#: lib/portfolio_web/live/home_live.html.heex:160
+#: lib/portfolio_web/live/home_live.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "see the full logbook"
 msgstr "ver diário completo"
 
 #: lib/portfolio_web/components/bookshelf.ex:34
-#: lib/portfolio_web/components/bookshelf.ex:85
+#: lib/portfolio_web/components/bookshelf.ex:87
 #, elixir-autogen, elixir-format
 msgid "click a book to take it off the shelf"
 msgstr "clique num livro pra tirar da estante"
 
-#: lib/portfolio_web/components/bookshelf.ex:79
+#: lib/portfolio_web/components/bookshelf.ex:81
 #, elixir-autogen, elixir-format
 msgid "off the shelf"
 msgstr "fora da estante"
 
-#: lib/portfolio_web/components/bookshelf.ex:94
+#: lib/portfolio_web/components/bookshelf.ex:102
 #, elixir-autogen, elixir-format
 msgid "Poetry"
 msgstr "Poesia"
 
-#: lib/portfolio_web/components/bookshelf.ex:95
+#: lib/portfolio_web/components/bookshelf.ex:103
 #, elixir-autogen, elixir-format
 msgid "Prose"
 msgstr "Prosa"
 
-#: lib/portfolio_web/components/bookshelf.ex:96
+#: lib/portfolio_web/components/bookshelf.ex:104
 #, elixir-autogen, elixir-format
 msgid "Technical"
 msgstr "Técnicos"
+
+#: lib/portfolio_web/live/home_live.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "I'm Arthur Estevão, a backend developer in Recife. I spend most of my time with Elixir, Phoenix and OTP: I'm architecting an event-driven multi-tenant ERP and studying distributed systems in depth."
+msgstr "Sou o Arthur Estevão, dev backend em Recife. Passo a maior parte do tempo com Elixir, Phoenix e OTP: arquiteto um ERP multi-tenant movido a eventos e estudo sistemas distribuídos a fundo."
+
+#: lib/portfolio_web/live/home_live.html.heex:180
+#, elixir-autogen, elixir-format
+msgid "Open to Backend roles."
+msgstr "Aberto a vagas de backend."
