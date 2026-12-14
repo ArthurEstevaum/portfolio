@@ -22,7 +22,7 @@ defmodule PortfolioWeb.Plugs.Locale do
 
     conn
     |> assign(:locale, locale)
-    |> put_session("locale", locale)
+    |> put_session_if_changed("locale", locale)
     |> put_resp_cookie(@cookie, locale, max_age: @cookie_max_age, path: "/", same_site: "Lax")
   end
 
@@ -33,6 +33,10 @@ defmodule PortfolioWeb.Plugs.Locale do
     conn
     |> Phoenix.Controller.redirect(to: path <> query)
     |> halt()
+  end
+
+  defp put_session_if_changed(conn, key, value) do
+    if get_session(conn, key) == value, do: conn, else: put_session(conn, key, value)
   end
 
   @doc "Cookie válido, depois Accept-Language (com q-values), depois `en`."

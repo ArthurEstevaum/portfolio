@@ -29,15 +29,21 @@ defmodule PortfolioWeb.Plugs.Visitor do
              sign: true,
              max_age: @max_age,
              http_only: true,
+             secure: Application.get_env(:portfolio, :secure_cookies, false),
              same_site: "Lax"
            )}
       end
 
     conn
-    |> put_session("visitor_id", visitor_id)
-    |> put_session("ip", ip(conn))
-    |> put_session("city", header(conn, "cf-ipcity"))
-    |> put_session("country", country(conn))
+    |> put_new_value("visitor_id", visitor_id)
+    |> put_new_value("ip", ip(conn))
+    |> put_new_value("city", header(conn, "cf-ipcity"))
+    |> put_new_value("country", country(conn))
+  end
+
+  # Só escreve quando muda, para não reenviar o Set-Cookie da session à toa.
+  defp put_new_value(conn, key, value) do
+    if get_session(conn, key) == value, do: conn, else: put_session(conn, key, value)
   end
 
   defp ip(conn), do: header(conn, "cf-connecting-ip") || ip_to_string(conn.remote_ip)

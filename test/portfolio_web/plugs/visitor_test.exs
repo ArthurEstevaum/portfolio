@@ -51,4 +51,36 @@ defmodule PortfolioWeb.Plugs.VisitorTest do
     assert Plug.Conn.get_session(again, "visitor_id") == id
     refute again.resp_cookies["vid"]
   end
+
+  test "cookie de session não expõe o IP em texto legível" do
+    conn =
+      build_conn()
+      |> Plug.Conn.put_req_header("cf-connecting-ip", "9.9.9.9")
+      |> get("/pt")
+
+    raw = conn.resp_cookies["_portfolio_key"].value
+    refute raw =~ "9.9.9.9"
+    refute raw =~ Base.url_encode64("9.9.9.9", padding: false)
+    refute raw =~ Base.encode64("9.9.9.9")
+    # Nem decodificando o payload do cookie
+    decoded = raw |> String.split(".") |> Enum.map(&Base.url_decode64(&1, padding: false))
+
+    refute Enum.any?(decoded, fn
+             {:ok, b} -> b =~ "9.9.9.9"
+             _ -> false
+           end)
+  end
+
+  test "segunda requisição com os mesmos cabeçalhos não reenvia o cookie da session" do
+    conn = build_conn() |> Plug.Conn.put_req_header("cf-connecting-ip", "9.9.9.9") |> get("/pt")
+    assert conn.resp_cookies["_portfolio_key"]
+
+    again =
+      conn
+      |> recycle()
+      |> Plug.Conn.put_req_header("cf-connecting-ip", "9.9.9.9")
+      |> get("/pt")
+
+    refute again.resp_cookies["_portfolio_key"]
+  end
 end

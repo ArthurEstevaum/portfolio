@@ -1,13 +1,13 @@
 defmodule PortfolioWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :portfolio
 
-  # The session will be stored in the cookie and signed,
-  # this means its contents can be read but not tampered with.
-  # Set :encryption_salt if you would also like to encrypt it.
+  # Session em cookie assinado E criptografado: ip/cidade/país ficam
+  # ilegíveis para o cliente.
   @session_options [
     store: :cookie,
     key: "_portfolio_key",
     signing_salt: "V8laNPgx",
+    encryption_salt: "pX3kQ9vLmT",
     same_site: "Lax"
   ]
 
