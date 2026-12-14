@@ -445,6 +445,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-title);
   font-size: 13px; white-space: nowrap; max-height: 66%; overflow: hidden;
 }
+/* Estante 3D (hook Bookshelf3D): o 2D some da vista, mas os botões seguem no
+   DOM e focáveis (sr-only) para teclado e leitor de tela. */
+.shelf-3d { display: none; }
+.is-3d .shelf-3d { display: block; position: relative; height: clamp(300px, 34vw, 380px); }
+.shelf-3d canvas { display: block; width: 100%; height: 100%; }
+.is-3d .shelf-case { padding: 0; background: none; box-shadow: none; }
+.is-3d .shelf-scroll { overflow: visible; background: none; box-shadow: none; }
+.is-3d .shelf-board { display: none; }
+.is-3d [data-shelf-2d] {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 .shelf-card {
   flex: 1 1 260px; position: relative; padding: 28px 24px 26px; background: #FBF4E4;
   box-shadow: 0 10px 22px rgba(42, 33, 25, .18); transform: rotate(-2deg); box-sizing: border-box;

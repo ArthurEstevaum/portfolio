@@ -26,9 +26,7 @@ import {hooks as colocatedHooks} from "phoenix-colocated/portfolio"
 import topbar from "../vendor/topbar"
 import {Greeting} from "./hooks/greeting"
 import {Ring} from "./hooks/ring"
-
-// Stub: a Task 9 troca por assets/js/hooks/bookshelf3d.js.
-const Bookshelf3D = {mounted() {}}
+import {Bookshelf3D} from "./hooks/bookshelf3d"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {

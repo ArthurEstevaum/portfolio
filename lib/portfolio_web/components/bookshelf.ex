@@ -1,7 +1,8 @@
 defmodule PortfolioWeb.Components.Bookshelf do
   @moduledoc """
   Estante 2D renderizada no servidor ("Fora do expediente"). Funciona sem JS;
-  o hook `Bookshelf3D` (Task 9) a enriquece com a cena 3D.
+  o hook `Bookshelf3D` a enriquece com a cena 3D, desenhada em `#estante-3d`
+  (`phx-update="ignore"`, para o canvas sobreviver aos patches).
   """
   use PortfolioWeb, :html
 
@@ -32,6 +33,7 @@ defmodule PortfolioWeb.Components.Bookshelf do
 
       <div class="shelf-layout">
         <div class="shelf-case">
+          <div id="estante-3d" class="shelf-3d" phx-update="ignore"></div>
           <div class="shelf-scroll">
             <div class="shelf-row" data-shelf-2d>
               <button

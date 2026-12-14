@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-assets",
+  "private": true,
+  "dependencies": {
+    "three": "0.179.1"
+  }
+}
