@@ -68,4 +68,14 @@ defmodule PortfolioWeb.Plugs.LocaleTest do
   test "locales/0" do
     assert Locale.locales() == ~w(pt en et)
   end
+
+  test "on_mount prefere params[\"locale\"] à session" do
+    socket = %Phoenix.LiveView.Socket{}
+    {:cont, s} = Locale.on_mount(:put_locale, %{"locale" => "en"}, %{"locale" => "pt"}, socket)
+    assert s.assigns.locale == "en"
+    {:cont, s} = Locale.on_mount(:put_locale, %{"locale" => "xx"}, %{"locale" => "pt"}, socket)
+    assert s.assigns.locale == "pt"
+    {:cont, s} = Locale.on_mount(:put_locale, %{}, %{}, socket)
+    assert s.assigns.locale == "en"
+  end
 end

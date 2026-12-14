@@ -23,14 +23,23 @@ defmodule Portfolio.Logbook do
       :ok ->
         attrs = %{kind: kind, city: visitor[:city], country_code: visitor[:country]}
 
-        case %Stamp{} |> Stamp.changeset(attrs) |> Repo.insert() do
-          {:ok, stamp} ->
-            Phoenix.PubSub.broadcast(Portfolio.PubSub, @topic, {:new_stamp, stamp})
-            {:ok, stamp}
+        # `:stamp_insert` é um seam só para testes (simular exceção no insert).
+        insert = Application.get_env(:portfolio, :stamp_insert, &Repo.insert/1)
 
-          {:error, _} = error ->
+        try do
+          case %Stamp{} |> Stamp.changeset(attrs) |> insert.() do
+            {:ok, stamp} ->
+              Phoenix.PubSub.broadcast(Portfolio.PubSub, @topic, {:new_stamp, stamp})
+              {:ok, stamp}
+
+            {:error, _} = error ->
+              RateLimiter.release(id, ip, now)
+              error
+          end
+        rescue
+          e ->
             RateLimiter.release(id, ip, now)
-            error
+            reraise e, __STACKTRACE__
         end
     end
   end

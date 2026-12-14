@@ -87,8 +87,14 @@ defmodule PortfolioWeb.Plugs.Locale do
     end
   end
 
-  def on_mount(:put_locale, _params, session, socket) do
-    locale = if session["locale"] in @locales, do: session["locale"], else: @default
+  def on_mount(:put_locale, params, session, socket) do
+    locale =
+      cond do
+        params["locale"] in @locales -> params["locale"]
+        session["locale"] in @locales -> session["locale"]
+        true -> @default
+      end
+
     Gettext.put_locale(PortfolioWeb.Gettext, locale)
     {:cont, Phoenix.Component.assign(socket, :locale, locale)}
   end

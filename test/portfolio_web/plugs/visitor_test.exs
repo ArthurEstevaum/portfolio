@@ -40,6 +40,40 @@ defmodule PortfolioWeb.Plugs.VisitorTest do
     assert Plug.Conn.get_session(conn, "ip") == "127.0.0.1"
   end
 
+  describe "sanitização dos cabeçalhos cf-*" do
+    defp city_for(value) do
+      build_conn()
+      |> Plug.Conn.put_req_header("cf-ipcity", value)
+      |> run()
+      |> Plug.Conn.get_session("city")
+    end
+
+    defp country_for(value) do
+      build_conn()
+      |> Plug.Conn.put_req_header("cf-ipcountry", value)
+      |> run()
+      |> Plug.Conn.get_session("country")
+    end
+
+    test "cidade com UTF-8 inválido vira nil" do
+      assert city_for(<<"Rec", 0xFF, 0xFE, "ife">>) == nil
+    end
+
+    test "cidade longa é truncada em 64 graphemes" do
+      assert city_for(String.duplicate("a", 200)) == String.duplicate("a", 64)
+    end
+
+    test "caracteres de controle são removidos e o texto aparado" do
+      assert city_for("  Re\x00ci\nfe\t ") == "Recife"
+      assert city_for("\x01\x02") == nil
+    end
+
+    test "país só aceita duas maiúsculas" do
+      for bad <- ["br", "BRA", "1A", "B"], do: assert(country_for(bad) == nil)
+      assert country_for("EE") == "EE"
+    end
+  end
+
   test "gera cookie vid assinado e o reutiliza" do
     conn = build_conn() |> get("/pt")
     cookie = conn.resp_cookies["vid"]

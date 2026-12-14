@@ -25,8 +25,17 @@ defmodule Portfolio.Logbook.Stamp do
     |> cast(normalize_kind(attrs), [:kind, :city, :country_code])
     |> validate_required([:kind])
     |> validate_inclusion(:kind, Enum.map(Kinds.all(), &Atom.to_string/1))
-    |> validate_length(:country_code, is: 2)
+    |> validate_length(:city, max: 64)
+    |> drop_invalid_country()
     |> put_jitter()
+  end
+
+  # Defesa em profundidade: país inválido vira nil em vez de rejeitar o carimbo.
+  defp drop_invalid_country(cs) do
+    case get_change(cs, :country_code) do
+      nil -> cs
+      code -> if code =~ ~r/\A[A-Z]{2}\z/, do: cs, else: delete_change(cs, :country_code)
+    end
   end
 
   defp normalize_kind(%{kind: kind} = attrs) when is_atom(kind) and not is_nil(kind),

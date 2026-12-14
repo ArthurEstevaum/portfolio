@@ -37,7 +37,7 @@ defmodule PortfolioWeb.Plugs.Visitor do
     conn
     |> put_new_value("visitor_id", visitor_id)
     |> put_new_value("ip", ip(conn))
-    |> put_new_value("city", header(conn, "cf-ipcity"))
+    |> put_new_value("city", city(conn))
     |> put_new_value("country", country(conn))
   end
 
@@ -50,10 +50,29 @@ defmodule PortfolioWeb.Plugs.Visitor do
 
   defp ip_to_string(ip), do: ip |> :inet.ntoa() |> to_string()
 
+  # Os cabeçalhos cf-* só são confiáveis atrás da Cloudflare; se o container
+  # for alcançado direto, qualquer um os forja. Por isso sanitizamos.
   defp country(conn) do
     case header(conn, "cf-ipcountry") do
       c when c in ["XX", "T1"] -> nil
-      c -> c
+      c when is_binary(c) -> if Regex.match?(~r/\A[A-Z]{2}\z/, c), do: c
+      _ -> nil
+    end
+  end
+
+  defp city(conn) do
+    with c when is_binary(c) <- header(conn, "cf-ipcity"),
+         true <- String.valid?(c) do
+      c
+      |> String.replace(~r/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u, "")
+      |> String.trim()
+      |> String.slice(0, 64)
+      |> case do
+        "" -> nil
+        c -> c
+      end
+    else
+      _ -> nil
     end
   end
 

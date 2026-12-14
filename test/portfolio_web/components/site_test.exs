@@ -1,5 +1,7 @@
 defmodule PortfolioWeb.Components.SiteTest do
-  use ExUnit.Case, async: true
+  use PortfolioWeb.ConnCase, async: true
+
+  import Phoenix.LiveViewTest
 
   alias PortfolioWeb.Components.Site
 
@@ -17,5 +19,12 @@ defmodule PortfolioWeb.Components.SiteTest do
 
   test "roman/1" do
     assert Enum.map([1, 2, 3, 4, 9, 14], &Site.roman/1) == ~w(I. II. III. IV. IX. XIV.)
+  end
+
+  test "cabeçalho em /pt/diario aponta para as âncoras da home" do
+    {:ok, _v, html} = live(build_conn(), "/pt/diario")
+    doc = LazyHTML.from_fragment(html)
+    assert doc |> LazyHTML.query(~s|header a[href="/pt#projetos"]|) |> Enum.count() == 1
+    assert doc |> LazyHTML.query(~s|header a.monogram[href="/pt"]|) |> Enum.count() == 1
   end
 end

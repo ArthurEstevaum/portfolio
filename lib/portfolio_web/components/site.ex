@@ -51,14 +51,14 @@ defmodule PortfolioWeb.Components.Site do
 
     ~H"""
     <header class="site-header">
-      <a href="#topo" class="monogram" aria-label={gettext("Back to top")}>
+      <a href={"/#{@locale}"} class="monogram" aria-label={gettext("Back to top")}>
         E<span class="accent">.</span>
       </a>
       <nav class="site-nav" aria-label={gettext("Sections")}>
-        <a href="#projetos">{gettext("Projects")}</a>
-        <a href="#estante">{gettext("Off the clock")}</a>
-        <a href="#diario">{pgettext("nav", "Logbook")}</a>
-        <a href="#contato">{gettext("Contact")}</a>
+        <a href={"/#{@locale}#projetos"}>{gettext("Projects")}</a>
+        <a href={"/#{@locale}#estante"}>{gettext("Off the clock")}</a>
+        <a href={"/#{@locale}#diario"}>{pgettext("nav", "Logbook")}</a>
+        <a href={"/#{@locale}#contato"}>{gettext("Contact")}</a>
       </nav>
       <div class="header-tools">
         <span class="presence" data-presence-count={@presence_count}>

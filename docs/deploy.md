@@ -24,6 +24,7 @@ Em pull requests só roda o job `test`.
 
 ## 3. Recurso "Docker Image" no Coolify
 
+- **Sem domínio gerado pelo Coolify e sem porta mapeada no host** (veja o aviso na seção 4): remova o domínio sslip.io/Traefik e deixe "Ports Mappings" vazio.
 - Image: `ghcr.io/arthurestevaum/portfolio`, tag `latest`.
 - Porta exposta: `4000`.
 - Volume persistente: destino `/data` (o container roda como uid 1000; o volume precisa ser gravável por esse uid).
@@ -40,6 +41,8 @@ Em pull requests só roda o job `test`.
 - Instância única: SQLite não suporta duas réplicas ao mesmo tempo; mantenha 1.
 
 ## 4. Cloudflare
+
+> **AVISO: o container só pode ser alcançado pelo túnel da Cloudflare.** O app confia nos cabeçalhos `cf-connecting-ip`, `cf-ipcity` e `cf-ipcountry`. Se houver outro caminho até a porta 4000 (domínio gerado pelo Coolify como sslip.io/rota Traefik, ou mapeamento de porta no host), qualquer pessoa pode forjar esses cabeçalhos: burlar o limite diário de carimbos (IP falso) e escrever texto arbitrário na legenda dos carimbos (cidade/país). O app sanitiza cidade e país, mas o IP forjado não tem defesa.
 
 - Zero Trust > Networks > Tunnels: adicione um Public Hostname (`estevao.exemplo.com`) apontando para o serviço do container, `http://<container>:4000`.
 - Rules > Transform Rules > Managed Transforms: ative "Add visitor location headers". Isso entrega `cf-ipcity` e `cf-ipcountry`; sem isso o carimbo mostra "algum lugar".

@@ -50,7 +50,9 @@ defmodule PortfolioWeb do
 
   def live_view do
     quote do
-      use Phoenix.LiveView
+      # `log: false`: o LiveView logaria a session (que carrega o IP do
+      # visitante) no mount em :debug; o IP nunca deve chegar aos logs.
+      use Phoenix.LiveView, log: false
 
       unquote(html_helpers())
     end

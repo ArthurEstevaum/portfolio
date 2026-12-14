@@ -16,6 +16,29 @@ defmodule Portfolio.LogbookTest do
     assert length(Kinds.all()) == 8
   end
 
+  test "stamp libera o claim se o insert levanta exceção" do
+    v = visitor("r", "9.9.9.9")
+    Application.put_env(:portfolio, :stamp_insert, fn _ -> raise "boom" end)
+
+    try do
+      assert_raise RuntimeError, "boom", fn -> Logbook.stamp(v, :anchor) end
+    after
+      Application.delete_env(:portfolio, :stamp_insert)
+    end
+
+    assert {:ok, _} = Logbook.stamp(v, :anchor)
+  end
+
+  test "country_code inválido vira nil em vez de rejeitar o carimbo" do
+    assert {:ok, s} = Logbook.stamp(visitor("k", "8.8.8.8", "Recife", "BRA"), :anchor)
+    assert s.country_code == nil
+  end
+
+  test "cidade acima de 64 caracteres é rejeitada pelo changeset" do
+    cs = Stamp.changeset(%Stamp{}, %{kind: :anchor, city: String.duplicate("a", 65)})
+    assert %{city: [_]} = errors_on(cs)
+  end
+
   test "segundo carimbo do mesmo visitante no mesmo dia é recusado" do
     v = visitor("a", "1.1.1.1", "Tallinn", "EE")
     assert {:ok, _} = Logbook.stamp(v, :anchor)
