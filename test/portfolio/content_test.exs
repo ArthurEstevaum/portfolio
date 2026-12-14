@@ -50,4 +50,37 @@ defmodule Portfolio.ContentTest do
     assert book.height == 188 and book.width == 44
     assert is_binary(book.text_color)
   end
+
+  test "livros trazem categoria e continuam na ordem do arquivo" do
+    books = Content.books("pt")
+
+    assert Enum.map(books, & &1.id) ==
+             ~w(vinicius coulon alvares musset mosq verne volta vinte eia clean-code pragmatic)
+
+    assert Enum.all?(books, &(&1.category in [:poetry, :prose, :technical]))
+
+    assert %{title: "Confissão de um Filho do Século", author: "Alfred de Musset"} =
+             Enum.find(books, &(&1.id == "musset"))
+  end
+
+  test "shelves/1 agrupa por categoria na ordem poesia, prosa, técnicos" do
+    shelves = Content.shelves("pt")
+    assert Enum.map(shelves, &elem(&1, 0)) == [:poetry, :prose, :technical]
+
+    assert [{:poetry, poetry}, {:prose, prose}, {:technical, technical}] = shelves
+    assert Enum.map(poetry, & &1.id) == ~w(vinicius coulon alvares musset)
+    assert Enum.map(prose, & &1.id) == ~w(mosq verne volta vinte)
+    assert Enum.map(technical, & &1.id) == ~w(eia clean-code pragmatic)
+    assert Enum.all?(technical, &(&1.category == :technical))
+    assert %{status: "lendo agora"} = Enum.find(technical, &(&1.id == "eia"))
+
+    {:technical, technical_en} = List.keyfind(Content.shelves("en"), :technical, 0)
+    assert %{status: "reading now"} = Enum.find(technical_en, &(&1.id == "eia"))
+  end
+
+  test "status dos livros novos em pt e en" do
+    assert %{status: "lido"} = Enum.find(Content.books("pt"), &(&1.id == "clean-code"))
+    assert %{status: "read"} = Enum.find(Content.books("en"), &(&1.id == "clean-code"))
+    assert %{status: "lendo agora"} = Enum.find(Content.books("pt"), &(&1.id == "musset"))
+  end
 end

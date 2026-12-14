@@ -6,7 +6,9 @@ defmodule PortfolioWeb.Components.Bookshelf do
   """
   use PortfolioWeb, :html
 
-  @scene_keys ~w(id title author color text_color height width)a
+  alias Portfolio.Content
+
+  @scene_keys ~w(id category title author color text_color height width)a
 
   attr :books, :list, required: true, doc: "resultado de Content.books/1"
   attr :picked, :string, default: nil, doc: "id do livro fora da estante, ou nil"
@@ -15,7 +17,8 @@ defmodule PortfolioWeb.Components.Bookshelf do
     assigns =
       assign(assigns,
         books_json: assigns.books |> Enum.map(&Map.take(&1, @scene_keys)) |> Jason.encode!(),
-        book: Enum.find(assigns.books, &(&1.id == assigns.picked))
+        book: Enum.find(assigns.books, &(&1.id == assigns.picked)),
+        shelves: Content.group_shelves(assigns.books)
       )
 
     ~H"""
@@ -34,26 +37,40 @@ defmodule PortfolioWeb.Components.Bookshelf do
       <div class="shelf-layout">
         <div class="shelf-case">
           <div id="estante-3d" class="shelf-3d" phx-update="ignore"></div>
-          <div class="shelf-scroll">
-            <div class="shelf-row" data-shelf-2d>
-              <button
-                :for={b <- @books}
-                type="button"
-                class="book-spine"
-                data-book-id={b.id}
-                phx-click="pick_book"
-                phx-value-id={b.id}
-                aria-pressed={to_string(b.id == @picked)}
-                aria-label={"#{b.title}, #{b.author}"}
-                style={"height:#{b.height}px;width:#{b.width}px;background:#{b.color};color:#{b.text_color}"}
-              >
-                <span class="spine-band spine-band-top" aria-hidden="true"></span>
-                <span class="spine-band spine-band-bottom" aria-hidden="true"></span>
-                <span class="spine-title">{b.title}</span>
-              </button>
+          <div class="shelf-stack" data-shelf-2d>
+            <div
+              :for={{category, books} <- @shelves}
+              class="shelf-tier"
+              role="group"
+              aria-label={shelf_label(category)}
+              data-shelf={category}
+            >
+              <div class="shelf-scroll">
+                <div class="shelf-row">
+                  <button
+                    :for={b <- books}
+                    type="button"
+                    class="book-spine"
+                    data-book-id={b.id}
+                    phx-click="pick_book"
+                    phx-value-id={b.id}
+                    aria-pressed={to_string(b.id == @picked)}
+                    aria-label={"#{b.title}, #{b.author}"}
+                    style={"height:#{b.height}px;width:#{b.width}px;background:#{b.color};color:#{b.text_color}"}
+                  >
+                    <span class="spine-band spine-band-top" aria-hidden="true"></span>
+                    <span class="spine-band spine-band-bottom" aria-hidden="true"></span>
+                    <span class="spine-title" style={"font-size:#{spine_font_px(b)}px"}>
+                      {b.title}
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="shelf-board">
+                <span class="shelf-label" aria-hidden="true">{shelf_label(category)}</span>
+              </div>
             </div>
           </div>
-          <div class="shelf-board"></div>
         </div>
 
         <aside id="fora-da-estante" class="shelf-card" aria-live="polite">
@@ -74,4 +91,15 @@ defmodule PortfolioWeb.Components.Bookshelf do
     </section>
     """
   end
+
+  # Títulos longos encolhem para caber em ~66% da lombada (como na cena 3D).
+  defp spine_font_px(%{title: title, height: height, width: width}) do
+    fit = height * 0.66 / (String.length(title) * 0.5)
+    fit |> min(13.0) |> min(width * 0.42) |> max(8.5) |> Float.round(1)
+  end
+
+  @doc "Etiqueta traduzida da prateleira."
+  def shelf_label(:poetry), do: gettext("Poetry")
+  def shelf_label(:prose), do: gettext("Prose")
+  def shelf_label(:technical), do: gettext("Technical")
 end

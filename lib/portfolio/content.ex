@@ -15,6 +15,7 @@ defmodule Portfolio.Content do
   @books @books_path |> Code.eval_file() |> elem(0)
 
   @fallback_order ["en", "pt"]
+  @categories [:poetry, :prose, :technical]
 
   @doc "Projetos do idioma, ordenados por `order`; ids ausentes caem em en/pt."
   def projects(locale) do
@@ -35,6 +36,21 @@ defmodule Portfolio.Content do
       status = status[locale] || status["en"] || status["pt"]
       Map.put(book, :status, status)
     end
+  end
+
+  @doc "Categorias da estante, na ordem das prateleiras (de cima para baixo)."
+  def categories, do: @categories
+
+  @doc """
+  Livros agrupados por prateleira: `[{categoria, [livro]}]` na ordem de
+  `categories/0`, cada grupo na ordem do arquivo.
+  """
+  def shelves(locale), do: locale |> books() |> group_shelves()
+
+  @doc "Agrupa uma lista de livros (de `books/1`) por prateleira, como `shelves/1`."
+  def group_shelves(books) do
+    grouped = Enum.group_by(books, & &1.category)
+    for category <- @categories, do: {category, Map.get(grouped, category, [])}
   end
 
   defp project?(entry), do: entry.id != "now"

@@ -40,7 +40,42 @@ defmodule PortfolioWeb.BookshelfTest do
     [book | _] = escaped |> unescape() |> Jason.decode!()
 
     assert Map.keys(book) |> Enum.sort() ==
-             ~w(author color height id text_color title width)
+             ~w(author category color height id text_color title width)
+
+    assert book["category"] in ~w(poetry prose technical)
+  end
+
+  test "três prateleiras na ordem poesia, prosa, técnicos, com etiquetas" do
+    {:ok, _v, html} = live(build_conn(), "/pt")
+    doc = LazyHTML.from_fragment(html)
+    groups = LazyHTML.query(doc, ~s(#estante [role="group"][data-shelf]))
+
+    assert groups |> Enum.map(&(LazyHTML.attribute(&1, "data-shelf") |> hd())) ==
+             ~w(poetry prose technical)
+
+    assert groups |> Enum.map(&(LazyHTML.attribute(&1, "aria-label") |> hd())) ==
+             ["Poesia", "Prosa", "Técnicos"]
+
+    assert LazyHTML.query(doc, ~s([data-shelf="technical"] button[data-book-id="eia"]))
+           |> Enum.count() == 1
+
+    assert LazyHTML.query(doc, ~s([data-shelf="poetry"] button[data-book-id="musset"]))
+           |> Enum.count() == 1
+  end
+
+  test "etiquetas em inglês" do
+    {:ok, v, _} = live(build_conn(), "/en")
+    assert has_element?(v, ~s([data-shelf="poetry"][aria-label="Poetry"]))
+    assert has_element?(v, ~s([data-shelf="prose"][aria-label="Prose"]))
+    assert has_element?(v, ~s([data-shelf="technical"][aria-label="Technical"]))
+  end
+
+  test "clicar num livro técnico mostra título, autor e status" do
+    {:ok, v, _} = live(build_conn(), "/pt")
+    v |> element(~s([data-shelf="technical"] button[data-book-id="pragmatic"])) |> render_click()
+    assert has_element?(v, "#fora-da-estante", "The Pragmatic Programmer")
+    assert has_element?(v, "#fora-da-estante", "Andrew Hunt e David Thomas")
+    assert has_element?(v, "#fora-da-estante .shelf-card-status", "lido")
   end
 
   defp unescape(s) do

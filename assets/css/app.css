@@ -428,8 +428,22 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   overflow-x: auto; background: #2B1C14;
   box-shadow: inset 0 18px 24px -12px rgba(0, 0, 0, .7), inset 14px 0 18px -12px rgba(0, 0, 0, .55), inset -14px 0 18px -12px rgba(0, 0, 0, .55);
 }
-.shelf-row { display: flex; align-items: flex-end; gap: 3px; height: 256px; padding: 0 26px; width: max-content; min-width: 100%; box-sizing: border-box; }
-.shelf-board { height: 22px; margin: 0 -16px; background: #5C3E2B; border-top: 3px solid #7A5338; border-radius: 0 0 4px 4px; }
+.shelf-row { display: flex; align-items: flex-end; gap: 3px; height: 228px; padding: 0 26px; width: max-content; min-width: 100%; box-sizing: border-box; }
+/* Três prateleiras empilhadas (Poesia, Prosa, Técnicos); a tábua de cada uma
+   leva uma plaquinha com o nome. Cada fileira rola dentro da própria caixa. */
+.shelf-tier + .shelf-tier { margin-top: 14px; }
+.shelf-board {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 26px; margin: 0 -16px; background: #5C3E2B; border-top: 3px solid #7A5338;
+  box-shadow: 0 6px 8px -6px rgba(0, 0, 0, .55);
+}
+.shelf-tier:last-child .shelf-board { border-radius: 0 0 4px 4px; box-shadow: none; }
+.shelf-label {
+  padding: 0 10px; border-radius: 2px; background: linear-gradient(#D8B96A, #B08A3E);
+  box-shadow: inset 0 0 0 1px #8A6A2C, 0 1px 1px rgba(0, 0, 0, .4);
+  font-family: var(--font-title); font-variant: small-caps; letter-spacing: .08em;
+  font-size: 13px; line-height: 17px; color: #2A2119;
+}
 .book-spine {
   position: relative; flex: 0 0 auto; padding: 0; border: none; border-radius: 4px 4px 0 0;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
@@ -448,11 +462,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Estante 3D (hook Bookshelf3D): o 2D some da vista, mas os botões seguem no
    DOM e focáveis (sr-only) para teclado e leitor de tela. */
 .shelf-3d { display: none; }
-.is-3d .shelf-3d { display: block; position: relative; height: clamp(300px, 34vw, 380px); }
+.is-3d .shelf-3d { display: block; position: relative; height: clamp(480px, 50vw, 600px); }
 .shelf-3d canvas { display: block; width: 100%; height: 100%; }
 .is-3d .shelf-case { padding: 0; background: none; box-shadow: none; }
-.is-3d .shelf-scroll { overflow: visible; background: none; box-shadow: none; }
-.is-3d .shelf-board { display: none; }
 .is-3d [data-shelf-2d] {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

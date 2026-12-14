@@ -41,8 +41,14 @@ export const Bookshelf3D = {
     const books = JSON.parse(this.el.dataset.books)
     const byId = new Map(books.map(b => [b.id, b]))
     const container = this.el.querySelector("#estante-3d")
+    // Prateleiras na ordem e com as etiquetas (já traduzidas) do 2D
+    const shelves = [...this.el.querySelectorAll("[data-shelf]")].map(group => ({
+      category: group.dataset.shelf,
+      label: group.getAttribute("aria-label"),
+      books: books.filter(b => b.category === group.dataset.shelf),
+    }))
 
-    this.scene = createScene(container, books, {
+    this.scene = createScene(container, shelves, {
       onPick: id => this.pushEvent("pick_book", {id}),
       onHover: id => {
         const b = byId.get(id)

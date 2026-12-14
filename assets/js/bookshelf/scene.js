@@ -1,6 +1,7 @@
 // Cena 3D da estante: gravura estilizada (toon de 3 tons + contorno em tinta),
 // não fotorrealista. Só é importada sob demanda pelo hook Bookshelf3D.
-// Renderiza apenas quando algo muda: não há loop contínuo.
+// Renderiza apenas quando algo muda: não há loop contínuo. Três prateleiras
+// empilhadas (uma por categoria, de cima para baixo), cada uma com plaquinha.
 import {
   AmbientLight,
   BackSide,
@@ -26,12 +27,16 @@ const INK = "#2A2119"
 const PAGES = "#EDE3CC"
 const WOOD = {case: "#4A3122", back: "#2B1C14", board: "#5C3E2B"}
 const BAND = "#C9A458"
+const BRASS = "#C9A458"
 
 // px do artboard 2D → unidades da cena
 const S = 0.01
 const GAP = 3 * S
 const PAD = 26 * S
-const INNER_H = 256 * S
+const TIER_H = 232 * S
+const MIN_INNER_W = 3.4
+const PLATE_H = 0.22
+const PLATE_D = 0.02
 const DEPTH = 1
 const BOOK_DEPTH = 0.7 * DEPTH
 const WALL = 0.16
@@ -45,7 +50,8 @@ const TEX_SCALE = 4
 
 const easeOutCubic = t => 1 - Math.pow(1 - t, 3)
 
-export function createScene(container, books, {onPick, onHover} = {}) {
+// `shelves`: [{category, label, books}] na ordem de cima para baixo.
+export function createScene(container, shelves, {onPick, onHover} = {}) {
   const disposables = new Set()
   const track = x => (disposables.add(x), x)
 
@@ -83,51 +89,77 @@ export function createScene(container, books, {onPick, onHover} = {}) {
   }
 
   // Estante ---------------------------------------------------------------
-  const booksW = books.reduce((sum, b) => sum + b.width * S, 0) + GAP * Math.max(books.length - 1, 0)
-  const innerW = booksW + 2 * PAD
+  // Tábuas horizontais (uma sob cada prateleira + topo), laterais e fundo
+  // compartilhados. Prateleira i (de cima) tem a base em baseY(i).
+  const rowW = list => list.reduce((sum, b) => sum + b.width * S, 0) + GAP * Math.max(list.length - 1, 0)
+  const tiers = shelves.length
+  const innerW = Math.max(MIN_INNER_W, ...shelves.map(sh => rowW(sh.books) + 2 * PAD))
   const outerW = innerW + 2 * WALL
-  const outerH = INNER_H + 2 * WALL
+  const innerTop = tiers * TIER_H + (tiers - 1) * WALL
+  const outerH = innerTop + 2 * WALL
+  const baseY = i => (tiers - 1 - i) * (TIER_H + WALL)
 
   const shelf = new Group()
   const caseMat = toon({color: WOOD.case})
   const boardMat = toon({color: WOOD.board})
-  const bottom = box(outerW, WALL, DEPTH, boardMat)
-  bottom.position.set(0, -WALL / 2, 0)
+  const plateMat = toon({color: BRASS})
+  for (let i = 0; i < tiers; i++) {
+    const board = box(innerW, WALL, DEPTH, boardMat)
+    board.position.set(0, baseY(i) - WALL / 2, 0)
+    shelf.add(board)
+  }
   const top = box(outerW, WALL, DEPTH, caseMat)
-  top.position.set(0, INNER_H + WALL / 2, 0)
-  const left = box(WALL, INNER_H, DEPTH, caseMat)
-  left.position.set(-(innerW + WALL) / 2, INNER_H / 2, 0)
-  const right = box(WALL, INNER_H, DEPTH, caseMat)
-  right.position.set((innerW + WALL) / 2, INNER_H / 2, 0)
-  const back = box(innerW, INNER_H, 0.05, toon({color: WOOD.back}))
-  back.position.set(0, INNER_H / 2, -DEPTH / 2 + 0.025)
-  shelf.add(bottom, top, left, right, back)
+  top.position.set(0, innerTop + WALL / 2, 0)
+  const left = box(WALL, outerH - WALL, DEPTH, caseMat)
+  left.position.set(-(innerW + WALL) / 2, (innerTop - WALL) / 2, 0)
+  const right = box(WALL, outerH - WALL, DEPTH, caseMat)
+  right.position.set((innerW + WALL) / 2, (innerTop - WALL) / 2, 0)
+  const back = box(innerW, innerTop, 0.05, toon({color: WOOD.back}))
+  back.position.set(0, innerTop / 2, -DEPTH / 2 + 0.025)
+  shelf.add(top, left, right, back)
   scene.add(shelf)
+
+  // Plaquinha de latão na frente da tábua de cada prateleira
+  shelves.forEach((sh, i) => {
+    if (!sh.label) return
+    const texture = track(new CanvasTexture(drawPlate(sh.label)))
+    texture.colorSpace = SRGBColorSpace
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
+    const {width, height} = texture.image
+    const w = (PLATE_H * width) / height
+    const face = toon({map: texture})
+    // faces: +x, -x, +y, -y, +z (frente), -z
+    const plate = box(w, PLATE_H, PLATE_D, [plateMat, plateMat, plateMat, plateMat, face, plateMat])
+    plate.position.set(0, baseY(i) - WALL / 2, DEPTH / 2 + PLATE_D / 2 + OUTLINE)
+    scene.add(plate)
+  })
 
   // Livros ------------------------------------------------------------------
   const pagesMat = toon({color: PAGES})
   const restZ = -DEPTH / 2 + 0.05 + BOOK_DEPTH / 2
   const items = []
-  let x = -innerW / 2 + PAD
-  for (const book of books) {
-    const w = book.width * S
-    const h = book.height * S
-    const sideMat = toon({color: book.color})
-    const spine = track(new CanvasTexture(drawSpine(book)))
-    spine.colorSpace = SRGBColorSpace
-    spine.anisotropy = renderer.capabilities.getMaxAnisotropy()
-    const spineMat = toon({map: spine})
-    // faces: +x, -x, +y, -y, +z (lombada), -z
-    const mesh = box(w, h, BOOK_DEPTH, [sideMat, sideMat, pagesMat, pagesMat, spineMat, sideMat])
-    mesh.position.set(x + w / 2, h / 2, restZ)
-    mesh.userData.id = book.id
-    scene.add(mesh)
-    items.push({id: book.id, mesh, offset: 0, from: 0, to: 0, t0: 0, active: false})
-    x += w + GAP
-  }
+  shelves.forEach((sh, i) => {
+    let x = -rowW(sh.books) / 2
+    for (const book of sh.books) {
+      const w = book.width * S
+      const h = book.height * S
+      const sideMat = toon({color: book.color})
+      const spine = track(new CanvasTexture(drawSpine(book)))
+      spine.colorSpace = SRGBColorSpace
+      spine.anisotropy = renderer.capabilities.getMaxAnisotropy()
+      const spineMat = toon({map: spine})
+      // faces: +x, -x, +y, -y, +z (lombada), -z
+      const mesh = box(w, h, BOOK_DEPTH, [sideMat, sideMat, pagesMat, pagesMat, spineMat, sideMat])
+      mesh.position.set(x + w / 2, baseY(i) + h / 2, restZ)
+      mesh.userData.id = book.id
+      scene.add(mesh)
+      items.push({id: book.id, mesh, offset: 0, from: 0, to: 0, t0: 0, active: false})
+      x += w + GAP
+    }
+  })
 
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100)
-  const center = {y: INNER_H / 2, z: 0}
+  const center = {y: innerTop / 2, z: 0}
 
   function fit(width, height) {
     camera.aspect = width / height
@@ -236,6 +268,38 @@ export function createScene(container, books, {onPick, onHover} = {}) {
       canvas.remove()
     },
   }
+}
+
+// Plaquinha: latão com filete escuro e nome da prateleira em EB Garamond
+function drawPlate(label) {
+  const k = TEX_SCALE
+  const size = 12.5 * k
+  const font = `${size}px "EB Garamond", Georgia, serif`
+  const canvas = document.createElement("canvas")
+  let ctx = canvas.getContext("2d")
+  ctx.font = font
+  const text = label.toUpperCase()
+  const spacing = 1.2 * k
+  const textW = ctx.measureText(text).width + spacing * (text.length - 1)
+  canvas.width = Math.ceil(textW + 20 * k)
+  canvas.height = Math.round(18 * k)
+  ctx = canvas.getContext("2d")
+
+  ctx.fillStyle = BRASS
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.strokeStyle = INK
+  ctx.lineWidth = k
+  ctx.strokeRect(2.5 * k, 2.5 * k, canvas.width - 5 * k, canvas.height - 5 * k)
+
+  ctx.font = font
+  ctx.fillStyle = INK
+  ctx.textBaseline = "middle"
+  let x = (canvas.width - textW) / 2
+  for (const ch of text) {
+    ctx.fillText(ch, x, canvas.height / 2 + 0.5 * k)
+    x += ctx.measureText(ch).width + spacing
+  }
+  return canvas
 }
 
 // Lombada: fundo na cor do livro, filetes dourados e título vertical em EB Garamond

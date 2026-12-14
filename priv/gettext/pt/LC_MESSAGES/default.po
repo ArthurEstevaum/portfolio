@@ -43,7 +43,7 @@ msgstr "Voltar ao topo"
 msgid "Backend developer in Elixir"
 msgstr "Dev backend em Elixir"
 
-#: lib/portfolio_web/live/home_live.html.heex:176
+#: lib/portfolio_web/live/home_live.html.heex:182
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr "Currículo (PDF)"
@@ -110,7 +110,7 @@ msgstr "Idioma"
 msgid "Logbook"
 msgstr "Diário de bordo"
 
-#: lib/portfolio_web/components/bookshelf.ex:29
+#: lib/portfolio_web/components/bookshelf.ex:33
 #: lib/portfolio_web/components/site.ex:59
 #, elixir-autogen, elixir-format
 msgid "Off the clock"
@@ -285,13 +285,28 @@ msgstr "mais antigos"
 msgid "see the full logbook"
 msgstr "ver diário completo"
 
-#: lib/portfolio_web/components/bookshelf.ex:30
-#: lib/portfolio_web/components/bookshelf.ex:68
+#: lib/portfolio_web/components/bookshelf.ex:34
+#: lib/portfolio_web/components/bookshelf.ex:85
 #, elixir-autogen, elixir-format
 msgid "click a book to take it off the shelf"
 msgstr "clique num livro pra tirar da estante"
 
-#: lib/portfolio_web/components/bookshelf.ex:62
+#: lib/portfolio_web/components/bookshelf.ex:79
 #, elixir-autogen, elixir-format
 msgid "off the shelf"
 msgstr "fora da estante"
+
+#: lib/portfolio_web/components/bookshelf.ex:94
+#, elixir-autogen, elixir-format
+msgid "Poetry"
+msgstr "Poesia"
+
+#: lib/portfolio_web/components/bookshelf.ex:95
+#, elixir-autogen, elixir-format
+msgid "Prose"
+msgstr "Prosa"
+
+#: lib/portfolio_web/components/bookshelf.ex:96
+#, elixir-autogen, elixir-format
+msgid "Technical"
+msgstr "Técnicos"
