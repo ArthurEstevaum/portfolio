@@ -32,7 +32,7 @@ Em pull requests só roda o job `test`.
   | Variável | Exemplo |
   | --- | --- |
   | `SECRET_KEY_BASE` | saída de `mix phx.gen.secret` |
-  | `PHX_HOST` | `estevao.exemplo.com` (obrigatória; o app falha sem ela) |
+  | `PHX_HOST` | `estevao.beholder.app.br` (obrigatória; o app falha sem ela) |
   | `DATABASE_PATH` | `/data/portfolio.db` |
   | `PORT` | `4000` |
   | `BACKUP_DIR` | `/data/backups` (opcional) |
@@ -44,7 +44,7 @@ Em pull requests só roda o job `test`.
 
 > **AVISO: o container só pode ser alcançado pelo túnel da Cloudflare.** O app confia nos cabeçalhos `cf-connecting-ip`, `cf-ipcity` e `cf-ipcountry`. Se houver outro caminho até a porta 4000 (domínio gerado pelo Coolify como sslip.io/rota Traefik, ou mapeamento de porta no host), qualquer pessoa pode forjar esses cabeçalhos: burlar o limite diário de carimbos (IP falso) e escrever texto arbitrário na legenda dos carimbos (cidade/país). O app sanitiza cidade e país, mas o IP forjado não tem defesa.
 
-- Zero Trust > Networks > Tunnels: adicione um Public Hostname (`estevao.exemplo.com`) apontando para o serviço do container, `http://<container>:4000`.
+- Zero Trust > Networks > Tunnels: adicione um Public Hostname (`estevao.beholder.app.br`) apontando para o serviço do container, `http://<container>:4000`.
 - Rules > Transform Rules > Managed Transforms: ative "Add visitor location headers". Isso entrega `cf-ipcity` e `cf-ipcountry`; sem isso o carimbo mostra "algum lugar".
 - Network > WebSockets: ligado (necessário para o LiveView).
 - O app lê o IP do visitante em `cf-connecting-ip` (só para o limite diário, nunca gravado em disco).
@@ -52,10 +52,10 @@ Em pull requests só roda o job `test`.
 ## 5. Verificação
 
 1. O workflow termina verde e a imagem aparece em Packages.
-2. `https://<domínio>/pt` abre.
+2. `https://estevao.beholder.app.br/pt` abre.
 3. No console do navegador, o LiveView conecta uma vez e não reconecta em loop (aba Network > WS com status 101).
 4. Ao carimbar o diário, o carimbo mostra a cidade real do visitante.
-5. Sem cabeçalhos da Cloudflare (acesso direto ao container) a página funciona e mostra "algum lugar".
+5. Rodando localmente (sem cabeçalhos da Cloudflare), a página funciona e o carimbo mostra "algum lugar". Em produção, confirme que `http://<ip-da-vps>:4000` NÃO responde.
 
 ## 6. Rollback
 
