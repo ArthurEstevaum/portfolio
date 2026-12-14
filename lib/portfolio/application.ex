@@ -7,20 +7,22 @@ defmodule Portfolio.Application do
 
   @impl true
   def start(_type, _args) do
-    children = [
-      PortfolioWeb.Telemetry,
-      Portfolio.Repo,
-      {Ecto.Migrator,
-       repos: Application.fetch_env!(:portfolio, :ecto_repos), skip: skip_migrations?()},
-      {DNSCluster, query: Application.get_env(:portfolio, :dns_cluster_query) || :ignore},
-      {Phoenix.PubSub, name: Portfolio.PubSub},
-      PortfolioWeb.Presence,
-      Portfolio.Logbook.RateLimiter,
-      # Start a worker by calling: Portfolio.Worker.start_link(arg)
-      # {Portfolio.Worker, arg},
-      # Start to serve requests, typically the last entry
-      PortfolioWeb.Endpoint
-    ]
+    children =
+      [
+        PortfolioWeb.Telemetry,
+        Portfolio.Repo,
+        {Ecto.Migrator,
+         repos: Application.fetch_env!(:portfolio, :ecto_repos), skip: skip_migrations?()},
+        {DNSCluster, query: Application.get_env(:portfolio, :dns_cluster_query) || :ignore},
+        {Phoenix.PubSub, name: Portfolio.PubSub},
+        PortfolioWeb.Presence,
+        Portfolio.Logbook.RateLimiter
+      ] ++
+        backup_children() ++
+        [
+          # Start to serve requests, typically the last entry
+          PortfolioWeb.Endpoint
+        ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
@@ -34,6 +36,13 @@ defmodule Portfolio.Application do
   def config_change(changed, _new, removed) do
     PortfolioWeb.Endpoint.config_change(changed, removed)
     :ok
+  end
+
+  defp backup_children do
+    case Application.get_env(:portfolio, :backup_dir) do
+      dir when is_binary(dir) and dir != "" -> [{Portfolio.Backup, dir: dir}]
+      _ -> []
+    end
   end
 
   defp skip_migrations?() do

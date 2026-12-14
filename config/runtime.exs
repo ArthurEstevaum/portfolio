@@ -30,6 +30,8 @@ if config_env() == :prod do
       For example: /etc/portfolio/portfolio.db
       """
 
+  config :portfolio, :backup_dir, System.get_env("BACKUP_DIR")
+
   config :portfolio, Portfolio.Repo,
     database: database_path,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "5")

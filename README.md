@@ -25,7 +25,8 @@ docker run --rm -p 4000:4000 \
 ```
 
 Variáveis obrigatórias: `SECRET_KEY_BASE`, `PHX_HOST`, `DATABASE_PATH`; `PORT`
-tem default 4000. O container roda as migrações e sobe o servidor. Ele roda como
+tem default 4000. Opcional: `BACKUP_DIR` (ex.: `/data/backups`) liga o backup
+diário do SQLite (`VACUUM INTO`, 04:00 de Recife, guarda os 14 mais recentes). O container roda as migrações e sobe o servidor. Ele roda como
 o usuário `1000:1000`: um volume nomeado em `/data` já nasce com esse dono; num
 bind mount, o diretório do host precisa ser gravável pelo uid 1000.
 
