@@ -4,6 +4,9 @@
   status: "PoC",
   tags: ["Elixir", "criptografia pós-quântica", "Nix"],
   note: "o hash sozinho não basta",
+  links: [
+    %{label: "Ver no GitHub", url: "https://github.com/ArthurEstevaum/hermex"}
+  ],
   order: 2
 }
 ---

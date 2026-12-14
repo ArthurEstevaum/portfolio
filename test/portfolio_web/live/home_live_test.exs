@@ -52,7 +52,14 @@ defmodule PortfolioWeb.HomeLiveTest do
            )
 
     assert has_element?(view, ~s(article[data-project="jira"]), "Matheus Xavier")
-    refute has_element?(view, ~s(article[data-project="hermex"] a))
+
+    assert has_element?(
+             view,
+             ~s(article[data-project="hermex"] a[href="https://github.com/ArthurEstevaum/hermex"]),
+             "Ver no GitHub"
+           )
+
+    assert has_element?(view, ~s(article[data-project="jira"]), "Spring AI e OpenFeign")
   end
 
   test "hreflang para os três idiomas" do
