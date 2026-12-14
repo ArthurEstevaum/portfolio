@@ -11,7 +11,7 @@
       devShells = forAll (pkgs:
         let beam = pkgs.beam.packages.erlang_27; in {
           default = pkgs.mkShell {
-            packages = [ beam.elixir_1_17 beam.erlang pkgs.sqlite ]
+            packages = [ beam.elixir_1_17 beam.erlang pkgs.sqlite pkgs.libwebp ]
               ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.inotify-tools;
             shellHook = ''
               export MIX_HOME=$PWD/.nix-mix
