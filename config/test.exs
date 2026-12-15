@@ -26,3 +26,8 @@ config :phoenix, :plug_init_mode, :runtime
 # Enable helpful, but potentially expensive runtime checks
 config :phoenix_live_view,
   enable_expensive_runtime_checks: true
+
+# ListenBrainz: os testes nunca acessam a rede; o Poller só sobe quando um
+# teste o inicia explicitamente com stubs do Req.Test.
+config :portfolio, :listenbrainz_user, nil
+config :portfolio, Portfolio.Music, req_options: [plug: {Req.Test, Portfolio.Music}]
