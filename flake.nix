@@ -62,7 +62,7 @@
               root = ./.;
               fileset = lib.fileset.unions [ ./mix.exs ./mix.lock ./config ];
             };
-            hash = "sha256-/4B3Vg+T3TL6ncS3TTN0ZgHSDBNqIwhRSdKKju0U98U=";
+            hash = "sha256-ummf6winWfLkbjhV7E8Gp7yptGHyOmz87wZex2GYskg=";
           };
 
           # assets/node_modules (three) from package-lock.json, fetched by hash.

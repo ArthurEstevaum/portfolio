@@ -37,12 +37,12 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.ex:35
+#: lib/portfolio_web/live/home_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "Backend developer in Elixir"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:193
+#: lib/portfolio_web/live/home_live.html.heex:231
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr ""
@@ -82,7 +82,7 @@ msgstr ""
 msgid "I build backends in Elixir that can take the heat."
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:181
+#: lib/portfolio_web/live/home_live.html.heex:219
 #, elixir-autogen, elixir-format
 msgid "I reply fast!"
 msgstr ""
@@ -97,7 +97,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:155
+#: lib/portfolio_web/live/home_live.html.heex:193
 #: lib/portfolio_web/live/logbook_live.ex:21
 #: lib/portfolio_web/live/logbook_live.ex:72
 #, elixir-autogen, elixir-format
@@ -126,7 +126,7 @@ msgstr ""
 msgid "See projects"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:178
+#: lib/portfolio_web/live/home_live.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "Shall we talk?"
 msgstr ""
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Ice yacht"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:157
+#: lib/portfolio_web/live/home_live.html.heex:195
 #, elixir-autogen, elixir-format
 msgid "Leave a stamp. It shows up here right away for everyone on the page."
 msgstr ""
@@ -208,7 +208,7 @@ msgstr ""
 msgid "Nautilus"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:165
+#: lib/portfolio_web/live/home_live.html.heex:203
 #: lib/portfolio_web/live/logbook_live.ex:78
 #, elixir-autogen, elixir-format
 msgid "No stamps yet. Be the first!"
@@ -269,7 +269,7 @@ msgstr ""
 msgid "older"
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:171
+#: lib/portfolio_web/live/home_live.html.heex:209
 #, elixir-autogen, elixir-format
 msgid "see the full logbook"
 msgstr ""
@@ -305,7 +305,49 @@ msgstr ""
 msgid "I'm Arthur Estevão, a backend developer in Recife. I spend most of my time with Elixir, Phoenix and OTP: I'm architecting an event-driven multi-tenant ERP and studying distributed systems in depth."
 msgstr ""
 
-#: lib/portfolio_web/live/home_live.html.heex:180
+#: lib/portfolio_web/live/home_live.html.heex:218
 #, elixir-autogen, elixir-format
 msgid "Open to Backend roles."
+msgstr ""
+
+#: lib/portfolio_web/relative_time.ex:15
+#, elixir-autogen, elixir-format
+msgid "%{count} day ago"
+msgid_plural "%{count} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/portfolio_web/relative_time.ex:14
+#, elixir-autogen, elixir-format
+msgid "%{count} h ago"
+msgstr ""
+
+#: lib/portfolio_web/relative_time.ex:13
+#, elixir-autogen, elixir-format
+msgid "%{count} min ago"
+msgstr ""
+
+#: lib/portfolio_web/relative_time.ex:12
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr ""
+
+#: lib/portfolio_web/live/home_live.html.heex:163
+#, elixir-autogen, elixir-format
+msgid "last track"
+msgstr ""
+
+#: lib/portfolio_web/live/home_live.html.heex:173
+#, elixir-autogen, elixir-format
+msgid "most played this month"
+msgstr ""
+
+#: lib/portfolio_web/live/home_live.html.heex:156
+#, elixir-autogen, elixir-format
+msgid "playing now"
+msgstr ""
+
+#: lib/portfolio_web/live/home_live.html.heex:185
+#, elixir-autogen, elixir-format
+msgid "see on ListenBrainz"
 msgstr ""

@@ -32,6 +32,9 @@ if config_env() == :prod do
 
   config :portfolio, :backup_dir, System.get_env("BACKUP_DIR")
 
+  # Opcional: usuário do ListenBrainz da seção "Agora". Sem ele, nada é consultado.
+  config :portfolio, :listenbrainz_user, System.get_env("LISTENBRAINZ_USER")
+
   config :portfolio, Portfolio.Repo,
     database: database_path,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "5")
