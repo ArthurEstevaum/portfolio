@@ -49,25 +49,62 @@ defmodule Portfolio.Music.ClientTest do
     end
   end
 
-  describe "latest_listen/1" do
-    test "devolve a última escuta com o horário" do
+  describe "recent_listens/2" do
+    test "devolve as últimas escutas, na ordem, com o horário" do
       stub(fn conn ->
         assert conn.request_path == "/1/user/ArthurEstevaum/listens"
-        assert conn.query_string == "count=1"
+        assert conn.query_string == "count=5"
 
         Req.Test.json(conn, %{
-          "payload" => %{"listens" => [listen(@meta, %{"listened_at" => 1_765_800_000})]}
+          "payload" => %{
+            "listens" => [
+              listen(@meta, %{"listened_at" => 1_765_800_000}),
+              listen(%{"artist_name" => "Björk", "track_name" => "Jóga"}, %{
+                "listened_at" => 1_765_799_000
+              }),
+              listen(%{"artist_name" => "Chico Buarque", "track_name" => "Construção"}, %{
+                "listened_at" => 1_765_798_000
+              })
+            ]
+          }
         })
       end)
 
-      assert {:ok, %{track: track, listened_at: at}} = Client.latest_listen(@user)
-      assert track.title == "Feeling Good"
-      assert at == DateTime.from_unix!(1_765_800_000)
+      assert {:ok, [first, second, third]} = Client.recent_listens(@user, 5)
+      assert first.track.title == "Feeling Good"
+      assert first.track.album == "I Put a Spell on You"
+      assert first.listened_at == DateTime.from_unix!(1_765_800_000)
+
+      assert second == %{
+               track: %{artist: "Björk", title: "Jóga", album: nil},
+               listened_at: DateTime.from_unix!(1_765_799_000)
+             }
+
+      assert third.track.artist == "Chico Buarque"
     end
 
-    test "sem escutas vira nil" do
+    test "sem escutas vira lista vazia" do
       stub(fn conn -> Req.Test.json(conn, %{"payload" => %{"listens" => []}}) end)
-      assert Client.latest_listen(@user) == {:ok, nil}
+      assert Client.recent_listens(@user, 5) == {:ok, []}
+    end
+
+    test "itens malformados são ignorados" do
+      stub(fn conn ->
+        Req.Test.json(conn, %{
+          "payload" => %{
+            "listens" => [
+              listen(@meta, %{"listened_at" => "ontem"}),
+              listen(%{"release_name" => "Só álbum"}, %{"listened_at" => 1_765_799_500}),
+              "nope",
+              %{"listened_at" => 1_765_799_400},
+              listen(@meta, %{"listened_at" => 1_765_799_000})
+            ]
+          }
+        })
+      end)
+
+      assert {:ok, [only]} = Client.recent_listens(@user, 5)
+      assert only.listened_at == DateTime.from_unix!(1_765_799_000)
     end
   end
 
@@ -116,7 +153,7 @@ defmodule Portfolio.Music.ClientTest do
 
     test "status 500" do
       stub(fn conn -> Plug.Conn.send_resp(conn, 500, "boom") end)
-      assert Client.latest_listen(@user) == {:error, {:status, 500}}
+      assert Client.recent_listens(@user, 5) == {:error, {:status, 500}}
       assert Client.top_artists(@user) == {:error, {:status, 500}}
     end
 

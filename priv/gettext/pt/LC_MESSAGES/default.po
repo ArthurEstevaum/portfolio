@@ -38,12 +38,12 @@ msgstr "Tentando reconectar"
 msgid "Back to top"
 msgstr "Voltar ao topo"
 
-#: lib/portfolio_web/live/home_live.ex:36
+#: lib/portfolio_web/live/home_live.ex:39
 #, elixir-autogen, elixir-format
 msgid "Backend developer in Elixir"
 msgstr "Dev backend em Elixir"
 
-#: lib/portfolio_web/live/home_live.html.heex:231
+#: lib/portfolio_web/live/home_live.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "CV (PDF)"
 msgstr "Currículo (PDF)"
@@ -83,7 +83,7 @@ msgstr "Aqui estão os projetos que construí, o que estou lendo e o que ainda q
 msgid "I build backends in Elixir that can take the heat."
 msgstr "Construo backends em Elixir que aguentam o tranco."
 
-#: lib/portfolio_web/live/home_live.html.heex:219
+#: lib/portfolio_web/live/home_live.html.heex:181
 #, elixir-autogen, elixir-format
 msgid "I reply fast!"
 msgstr "respondo rápido!"
@@ -98,14 +98,14 @@ msgstr "IM Fell, EB Garamond e La Belle Aurore · gravuras de domínio público"
 msgid "Language"
 msgstr "Idioma"
 
-#: lib/portfolio_web/live/home_live.html.heex:193
+#: lib/portfolio_web/live/home_live.html.heex:155
 #: lib/portfolio_web/live/logbook_live.ex:21
 #: lib/portfolio_web/live/logbook_live.ex:72
 #, elixir-autogen, elixir-format
 msgid "Logbook"
 msgstr "Diário de bordo"
 
-#: lib/portfolio_web/components/bookshelf.ex:33
+#: lib/portfolio_web/components/bookshelf.ex:37
 #: lib/portfolio_web/components/site.ex:59
 #, elixir-autogen, elixir-format
 msgid "Off the clock"
@@ -127,7 +127,7 @@ msgstr "Seções"
 msgid "See projects"
 msgstr "Ver projetos"
 
-#: lib/portfolio_web/live/home_live.html.heex:216
+#: lib/portfolio_web/live/home_live.html.heex:178
 #, elixir-autogen, elixir-format
 msgid "Shall we talk?"
 msgstr "Vamos conversar?"
@@ -153,7 +153,7 @@ msgid "made with Phoenix LiveView · deployed with Nix"
 msgstr "feito com Phoenix LiveView · deploy com Nix"
 
 #: lib/portfolio_web/live/home_live.html.heex:101
-#: lib/portfolio_web/live/home_live.html.heex:140
+#: lib/portfolio_web/live/home_live.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "not translated yet"
 msgstr "ainda não traduzido"
@@ -199,7 +199,7 @@ msgstr "Sino de mergulho"
 msgid "Ice yacht"
 msgstr "Iate de gelo"
 
-#: lib/portfolio_web/live/home_live.html.heex:195
+#: lib/portfolio_web/live/home_live.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "Leave a stamp. It shows up here right away for everyone on the page."
 msgstr "Deixe um carimbo. Ele aparece aqui na hora pra todo mundo que estiver na página."
@@ -209,7 +209,7 @@ msgstr "Deixe um carimbo. Ele aparece aqui na hora pra todo mundo que estiver na
 msgid "Nautilus"
 msgstr "Náutilus"
 
-#: lib/portfolio_web/live/home_live.html.heex:203
+#: lib/portfolio_web/live/home_live.html.heex:165
 #: lib/portfolio_web/live/logbook_live.ex:78
 #, elixir-autogen, elixir-format
 msgid "No stamps yet. Be the first!"
@@ -270,33 +270,33 @@ msgstr "mais recentes"
 msgid "older"
 msgstr "mais antigos"
 
-#: lib/portfolio_web/live/home_live.html.heex:209
+#: lib/portfolio_web/live/home_live.html.heex:171
 #, elixir-autogen, elixir-format
 msgid "see the full logbook"
 msgstr "ver diário completo"
 
-#: lib/portfolio_web/components/bookshelf.ex:34
-#: lib/portfolio_web/components/bookshelf.ex:87
+#: lib/portfolio_web/components/bookshelf.ex:38
+#: lib/portfolio_web/components/bookshelf.ex:92
 #, elixir-autogen, elixir-format
 msgid "click a book to take it off the shelf"
 msgstr "clique num livro pra tirar da estante"
 
-#: lib/portfolio_web/components/bookshelf.ex:81
+#: lib/portfolio_web/components/bookshelf.ex:86
 #, elixir-autogen, elixir-format
 msgid "off the shelf"
 msgstr "fora da estante"
 
-#: lib/portfolio_web/components/bookshelf.ex:102
+#: lib/portfolio_web/components/bookshelf.ex:112
 #, elixir-autogen, elixir-format
 msgid "Poetry"
 msgstr "Poesia"
 
-#: lib/portfolio_web/components/bookshelf.ex:103
+#: lib/portfolio_web/components/bookshelf.ex:113
 #, elixir-autogen, elixir-format
 msgid "Prose"
 msgstr "Prosa"
 
-#: lib/portfolio_web/components/bookshelf.ex:104
+#: lib/portfolio_web/components/bookshelf.ex:114
 #, elixir-autogen, elixir-format
 msgid "Technical"
 msgstr "Técnicos"
@@ -306,7 +306,7 @@ msgstr "Técnicos"
 msgid "I'm Arthur Estevão, a backend developer in Recife. I spend most of my time with Elixir, Phoenix and OTP: I'm architecting an event-driven multi-tenant ERP and studying distributed systems in depth."
 msgstr "Sou o Arthur Estevão, dev backend em Recife. Passo a maior parte do tempo com Elixir, Phoenix e OTP: arquiteto um ERP multi-tenant movido a eventos e estudo sistemas distribuídos a fundo."
 
-#: lib/portfolio_web/live/home_live.html.heex:218
+#: lib/portfolio_web/live/home_live.html.heex:180
 #, elixir-autogen, elixir-format
 msgid "Open to Backend roles."
 msgstr "Aberto a vagas de backend."
@@ -333,22 +333,27 @@ msgstr "há %{count} min"
 msgid "just now"
 msgstr "agora há pouco"
 
-#: lib/portfolio_web/live/home_live.html.heex:163
-#, elixir-autogen, elixir-format
-msgid "last track"
-msgstr "última música"
-
-#: lib/portfolio_web/live/home_live.html.heex:173
+#: lib/portfolio_web/live/home_live.ex:151
 #, elixir-autogen, elixir-format
 msgid "most played this month"
 msgstr "mais ouvidos no mês"
 
-#: lib/portfolio_web/live/home_live.html.heex:156
+#: lib/portfolio_web/live/home_live.ex:135
 #, elixir-autogen, elixir-format
 msgid "playing now"
 msgstr "tocando agora"
 
-#: lib/portfolio_web/live/home_live.html.heex:185
+#: lib/portfolio_web/live/home_live.ex:163
 #, elixir-autogen, elixir-format
 msgid "see on ListenBrainz"
 msgstr "ver no ListenBrainz"
+
+#: lib/portfolio_web/live/home_live.ex:131
+#, elixir-autogen, elixir-format
+msgid "Soundtrack"
+msgstr "Trilha"
+
+#: lib/portfolio_web/live/home_live.ex:140
+#, elixir-autogen, elixir-format
+msgid "recently played"
+msgstr "ouvidas recentemente"

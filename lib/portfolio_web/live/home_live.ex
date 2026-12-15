@@ -12,6 +12,9 @@ defmodule PortfolioWeb.HomeLive do
 
   @recent_stamps 4
 
+  # Quantas escutas recentes o painel "Trilha" mostra.
+  @recent_listens 5
+
   @impl true
   def mount(_params, session, socket) do
     locale = socket.assigns.locale
@@ -35,7 +38,7 @@ defmodule PortfolioWeb.HomeLive do
      assign(socket,
        page_title: gettext("Backend developer in Elixir"),
        projects: Content.projects(locale),
-       now: split_now(Content.now(locale)),
+       now: Content.now(locale),
        clock: clock(),
        utc_now: DateTime.utc_now(),
        music: Music.current(),
@@ -91,7 +94,7 @@ defmodule PortfolioWeb.HomeLive do
     {:noreply, assign(socket, music: music, utc_now: DateTime.utc_now())}
   end
 
-  # O "há quanto tempo" da última música é recalculado com o mesmo relógio.
+  # O "há quanto tempo" das últimas músicas é recalculado com o mesmo relógio.
   def handle_info(:tick, socket) do
     schedule_tick()
     {:noreply, assign(socket, clock: clock(), utc_now: DateTime.utc_now())}
@@ -115,28 +118,87 @@ defmodule PortfolioWeb.HomeLive do
 
   defp clock, do: Calendar.strftime(RecifeTime.now(), "%H:%M")
 
-  # now.md: lista do "agora" e, num parágrafo que começa em negrito
-  # ("**Trilha de trabalho:** ..."), a trilha. Separa as duas colunas.
-  defp split_now(entry) do
-    case Regex.run(~r{<p>\s*<strong>(.+?):?\s*</strong>\s*(.*?)</p>}s, entry.body_html,
-           return: :index
-         ) do
-      [{start, len}, {t_start, t_len}, {b_start, b_len}] ->
-        html = entry.body_html
+  # Painel "Trilha", ao lado da estante: tocando agora, ouvidas recentemente,
+  # mais ouvidos no mês e o link do perfil. aria-live no contêiner inteiro.
+  attr :music, :map, required: true
+  attr :utc_now, DateTime, required: true
 
-        %{
-          entry: entry,
-          list_html:
-            binary_part(html, 0, start) <>
-              binary_part(html, start + len, byte_size(html) - start - len),
-          trail_title: html |> binary_part(t_start, t_len) |> String.trim_trailing(":"),
-          trail_html: binary_part(html, b_start, b_len)
-        }
+  defp music_panel(assigns) do
+    assigns = assign(assigns, :recent, recent_listens(assigns.music))
 
-      nil ->
-        %{entry: entry, list_html: entry.body_html, trail_title: nil, trail_html: nil}
-    end
+    ~H"""
+    <div id="musica" class="music" aria-live="polite">
+      <h3 class="music-head">{gettext("Soundtrack")}</h3>
+      <div :if={@music.now_playing} id="musica-now" class="music-entry">
+        <p class="music-label">
+          <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          {gettext("playing now")}
+        </p>
+        <.music_track track={@music.now_playing} />
+      </div>
+      <div :if={@recent != []} id="musica-recent" class="music-entry">
+        <p class="music-label" id="musica-recent-label">{gettext("recently played")}</p>
+        <ol class="music-recent" aria-labelledby="musica-recent-label">
+          <li :for={listen <- @recent} class="music-listen">
+            <.music_track track={listen.track} />
+            <time class="music-when" datetime={DateTime.to_iso8601(listen.listened_at)}>
+              {PortfolioWeb.RelativeTime.ago(listen.listened_at, @utc_now)}
+            </time>
+          </li>
+        </ol>
+      </div>
+      <div :if={@music.top_artists != []} id="musica-top" class="music-entry">
+        <p class="music-label">{gettext("most played this month")}</p>
+        <ol class="music-top">
+          <li :for={artist <- @music.top_artists}>{artist.name}</li>
+        </ol>
+      </div>
+      <a
+        id="musica-link"
+        class="music-link"
+        href={@music.profile_url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {gettext("see on ListenBrainz")} ↗
+      </a>
+    </div>
+    """
   end
+
+  # Até @recent_listens escutas. Se a mais recente for a faixa tocando agora,
+  # ela já aparece em cima: sai da lista antes do corte (o Poller busca uma a
+  # mais justamente para isso).
+  defp recent_listens(%{now_playing: playing, recent: recent}) do
+    recent =
+      case recent do
+        [%{track: track} | rest] when not is_nil(playing) ->
+          if same_track?(track, playing), do: rest, else: recent
+
+        _ ->
+          recent
+      end
+
+    Enum.take(recent, @recent_listens)
+  end
+
+  defp same_track?(a, b), do: a.artist == b.artist and a.title == b.title
+
+  @doc """
+  Mostra o álbum só quando ele acrescenta algo: existe e é diferente do título
+  e do artista (ignorando maiúsculas e espaços nas pontas). Singles costumam
+  vir com o álbum igual ao nome da música.
+  """
+  @spec show_album?(map()) :: boolean()
+  def show_album?(%{album: album} = track) when is_binary(album) do
+    album = normalize(album)
+    album != "" and album != normalize(track.title) and album != normalize(track.artist)
+  end
+
+  def show_album?(_track), do: false
+
+  defp normalize(text) when is_binary(text), do: text |> String.trim() |> String.downcase()
+  defp normalize(_), do: nil
 
   # "Artista — Música" e, menor, o álbum. Texto da API, sempre escapado.
   attr :track, :map, required: true
@@ -148,7 +210,7 @@ defmodule PortfolioWeb.HomeLive do
       <span :if={@track.artist && @track.title}> — </span>
       <cite :if={@track.title} class="music-title">{@track.title}</cite>
     </p>
-    <p :if={@track.album} class="music-album">{@track.album}</p>
+    <p :if={show_album?(@track)} class="music-album">{@track.album}</p>
     """
   end
 end

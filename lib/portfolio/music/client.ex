@@ -25,15 +25,16 @@ defmodule Portfolio.Music.Client do
     end
   end
 
-  @doc "Última escuta registrada (com o horário), ou `nil`."
-  @spec latest_listen(String.t(), keyword()) :: {:ok, listen() | nil} | {:error, term()}
-  def latest_listen(user, opts \\ []) do
-    with {:ok, body} <- get("/1/user/#{encode(user)}/listens", [count: 1], opts),
+  @doc """
+  Últimas `count` escutas registradas, da mais recente para a mais antiga.
+  Itens malformados (sem horário válido, sem artista nem título) são ignorados.
+  """
+  @spec recent_listens(String.t(), pos_integer(), keyword()) ::
+          {:ok, [listen()]} | {:error, term()}
+  def recent_listens(user, count, opts \\ []) do
+    with {:ok, body} <- get("/1/user/#{encode(user)}/listens", [count: count], opts),
          {:ok, listens} <- listens(body) do
-      case List.first(listens) do
-        nil -> {:ok, nil}
-        listen -> listen_of(listen)
-      end
+      {:ok, listens |> Enum.flat_map(&listen_of/1) |> Enum.take(count)}
     end
   end
 
@@ -122,14 +123,13 @@ defmodule Portfolio.Music.Client do
   defp listen_of(%{"listened_at" => ts} = listen) when is_integer(ts) do
     with {:ok, at} <- DateTime.from_unix(ts),
          %{} = track <- track_of(listen) do
-      {:ok, %{track: track, listened_at: at}}
+      [%{track: track, listened_at: at}]
     else
-      nil -> {:ok, nil}
-      {:error, _} -> {:error, :unexpected_format}
+      _ -> []
     end
   end
 
-  defp listen_of(_), do: {:error, :unexpected_format}
+  defp listen_of(_), do: []
 
   defp artists_of(artists) do
     artists

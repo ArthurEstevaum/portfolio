@@ -81,5 +81,5 @@ config :phoenix_live_view,
   # Enable helpful, but potentially expensive runtime checks
   enable_expensive_runtime_checks: true
 
-# Música ao vivo na seção "Agora" (API real do ListenBrainz).
+# Música ao vivo ao lado da estante (API real do ListenBrainz).
 config :portfolio, :listenbrainz_user, "ArthurEstevaum"
