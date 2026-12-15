@@ -2,7 +2,7 @@ defmodule Portfolio.Music.Poller do
   @moduledoc """
   Único processo que fala com o ListenBrainz, não importa quantos visitantes.
 
-  A cada `:poll_interval` (30 s) busca "tocando agora" e as últimas 5
+  A cada `:poll_interval` (30 s) busca "tocando agora" e as últimas 6
   escutas; a cada `:stats_interval` (1 h), os artistas do mês. Grava o estado na tabela ETS e
   faz broadcast de `{:music, state}` só quando ele muda. Em erro mantém a
   última parte boa e registra um aviso.
@@ -19,7 +19,8 @@ defmodule Portfolio.Music.Poller do
   alias Portfolio.Music.Client
 
   @poll_interval :timer.seconds(30)
-  @recent_count 5
+  # Uma a mais que as 5 exibidas: a primeira pode ser a faixa tocando agora.
+  @recent_count 6
   @stats_interval :timer.hours(1)
 
   def start_link(opts) do

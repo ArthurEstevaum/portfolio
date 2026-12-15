@@ -166,21 +166,39 @@ defmodule PortfolioWeb.HomeLive do
     """
   end
 
-  # Até @recent_listens escutas; se a mais recente for a faixa que está
-  # tocando agora, ela já aparece em cima e não se repete na lista.
+  # Até @recent_listens escutas. Se a mais recente for a faixa tocando agora,
+  # ela já aparece em cima: sai da lista antes do corte (o Poller busca uma a
+  # mais justamente para isso).
   defp recent_listens(%{now_playing: playing, recent: recent}) do
-    recent = Enum.take(recent, @recent_listens)
+    recent =
+      case recent do
+        [%{track: track} | rest] when not is_nil(playing) ->
+          if same_track?(track, playing), do: rest, else: recent
 
-    case recent do
-      [%{track: track} | rest] when not is_nil(playing) ->
-        if same_track?(track, playing), do: rest, else: recent
+        _ ->
+          recent
+      end
 
-      _ ->
-        recent
-    end
+    Enum.take(recent, @recent_listens)
   end
 
   defp same_track?(a, b), do: a.artist == b.artist and a.title == b.title
+
+  @doc """
+  Mostra o álbum só quando ele acrescenta algo: existe e é diferente do título
+  e do artista (ignorando maiúsculas e espaços nas pontas). Singles costumam
+  vir com o álbum igual ao nome da música.
+  """
+  @spec show_album?(map()) :: boolean()
+  def show_album?(%{album: album} = track) when is_binary(album) do
+    album = normalize(album)
+    album != "" and album != normalize(track.title) and album != normalize(track.artist)
+  end
+
+  def show_album?(_track), do: false
+
+  defp normalize(text) when is_binary(text), do: text |> String.trim() |> String.downcase()
+  defp normalize(_), do: nil
 
   # "Artista — Música" e, menor, o álbum. Texto da API, sempre escapado.
   attr :track, :map, required: true
@@ -192,7 +210,7 @@ defmodule PortfolioWeb.HomeLive do
       <span :if={@track.artist && @track.title}> — </span>
       <cite :if={@track.title} class="music-title">{@track.title}</cite>
     </p>
-    <p :if={@track.album} class="music-album">{@track.album}</p>
+    <p :if={show_album?(@track)} class="music-album">{@track.album}</p>
     """
   end
 end

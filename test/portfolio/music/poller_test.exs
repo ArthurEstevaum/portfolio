@@ -26,7 +26,7 @@ defmodule Portfolio.Music.PollerTest do
               Req.Test.json(conn, %{"payload" => %{"listens" => playing}})
 
             "/1/user/u/listens" ->
-              assert conn.query_string == "count=5"
+              assert conn.query_string == "count=6"
 
               Req.Test.json(conn, %{
                 "payload" => %{

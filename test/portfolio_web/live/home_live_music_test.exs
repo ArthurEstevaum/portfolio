@@ -139,6 +139,44 @@ defmodule PortfolioWeb.HomeLiveMusicTest do
     refute has_element?(view, "#musica-recent li:nth-child(3)")
   end
 
+  test "com 6 escutas e a primeira tocando agora, mostra 5 sem repeti-la", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/pt")
+
+    recent = [listen(@track, 1) | Enum.map(1..5, &listen(track(&1), &1 * 4))]
+    send(view.pid, {:music, state(%{now_playing: @track, recent: recent})})
+
+    assert has_element?(view, "#musica-recent li:nth-child(5)", "Artista 5")
+    refute has_element?(view, "#musica-recent li:nth-child(6)")
+    refute has_element?(view, "#musica-recent", "Feeling Good")
+  end
+
+  test "com 6 escutas sem a faixa tocando, mostra as 5 primeiras", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/pt")
+
+    recent = Enum.map(1..6, &listen(track(&1), &1 * 4))
+    send(view.pid, {:music, state(%{now_playing: @track, recent: recent})})
+
+    assert has_element?(view, "#musica-recent li:first-child", "Artista 1")
+    assert has_element?(view, "#musica-recent li:nth-child(5)", "Artista 5")
+    refute has_element?(view, "#musica-recent li:nth-child(6)")
+    refute has_element?(view, "#musica-recent", "Artista 6")
+  end
+
+  test "o álbum igual ao título não é repetido", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/pt")
+
+    same = %{artist: "Overgrown", title: "Waiting Room", album: "Waiting Room"}
+    send(view.pid, {:music, state(%{recent: [listen(same, 3), listen(@track, 5)]})})
+
+    refute has_element?(view, "#musica-recent li:first-child .music-album")
+
+    assert has_element?(
+             view,
+             "#musica-recent li:nth-child(2) .music-album",
+             "I Put a Spell on You"
+           )
+  end
+
   test "sem escutas recentes não há lista", %{conn: conn} do
     {:ok, view, _html} = live(conn, "/pt")
     send(view.pid, {:music, state(%{now_playing: @track, recent: [listen(@track, 1)]})})
