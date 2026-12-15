@@ -34,6 +34,7 @@ Em pull requests só roda o job `test`.
   | `DATABASE_PATH` | `/data/portfolio.db` |
   | `PORT` | `4000` |
   | `BACKUP_DIR` | `/data/backups` (opcional) |
+  | `LISTENBRAINZ_USER` | `ArthurEstevaum` (opcional; liga a música ao vivo na seção Agora) |
 - Health check: método GET, caminho `/en`, porta 4000.
 - Webhook: em Webhooks do recurso, copie a URL de deploy para o secret `COOLIFY_WEBHOOK`.
 - Instância única: SQLite não suporta duas réplicas ao mesmo tempo; mantenha 1.

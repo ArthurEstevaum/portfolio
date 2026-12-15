@@ -19,6 +19,7 @@ defmodule Portfolio.Application do
         Portfolio.Logbook.RateLimiter
       ] ++
         backup_children() ++
+        music_children() ++
         [
           # Start to serve requests, typically the last entry
           PortfolioWeb.Endpoint
@@ -41,6 +42,14 @@ defmodule Portfolio.Application do
   defp backup_children do
     case Application.get_env(:portfolio, :backup_dir) do
       dir when is_binary(dir) and dir != "" -> [{Portfolio.Backup, dir: dir}]
+      _ -> []
+    end
+  end
+
+  # Sem LISTENBRAINZ_USER o Poller não sobe e a seção mostra só o texto.
+  defp music_children do
+    case Application.get_env(:portfolio, :listenbrainz_user) do
+      user when is_binary(user) and user != "" -> [{Portfolio.Music.Poller, user: user}]
       _ -> []
     end
   end

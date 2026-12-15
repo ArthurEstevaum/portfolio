@@ -3,7 +3,7 @@ defmodule PortfolioWeb.HomeLive do
 
   import PortfolioWeb.Components.{Bookshelf, Site, Stamps}
 
-  alias Portfolio.{Content, Logbook, RecifeTime}
+  alias Portfolio.{Content, Logbook, Music, RecifeTime}
   alias Portfolio.Logbook.Kinds
   alias PortfolioWeb.Presence
 
@@ -20,6 +20,7 @@ defmodule PortfolioWeb.HomeLive do
       schedule_tick()
       Presence.join(session["visitor_id"])
       Phoenix.PubSub.subscribe(Portfolio.PubSub, "logbook")
+      Music.subscribe()
     end
 
     recent = Logbook.recent(@recent_stamps)
@@ -36,6 +37,8 @@ defmodule PortfolioWeb.HomeLive do
        projects: Content.projects(locale),
        now: split_now(Content.now(locale)),
        clock: clock(),
+       utc_now: DateTime.utc_now(),
+       music: Music.current(),
        presence_count: Presence.count(),
        cv_path: cv_path(locale),
        project_figures: @project_figures,
@@ -84,9 +87,14 @@ defmodule PortfolioWeb.HomeLive do
     {:noreply, assign(socket, :presence_count, Presence.count())}
   end
 
+  def handle_info({:music, music}, socket) do
+    {:noreply, assign(socket, music: music, utc_now: DateTime.utc_now())}
+  end
+
+  # O "há quanto tempo" da última música é recalculado com o mesmo relógio.
   def handle_info(:tick, socket) do
     schedule_tick()
-    {:noreply, assign(socket, :clock, clock())}
+    {:noreply, assign(socket, clock: clock(), utc_now: DateTime.utc_now())}
   end
 
   # O IP fica só na memória do processo (assigns), nunca é renderizado.
@@ -128,5 +136,19 @@ defmodule PortfolioWeb.HomeLive do
       nil ->
         %{entry: entry, list_html: entry.body_html, trail_title: nil, trail_html: nil}
     end
+  end
+
+  # "Artista — Música" e, menor, o álbum. Texto da API, sempre escapado.
+  attr :track, :map, required: true
+
+  defp music_track(assigns) do
+    ~H"""
+    <p class="music-track">
+      <span :if={@track.artist} class="music-artist">{@track.artist}</span>
+      <span :if={@track.artist && @track.title}> — </span>
+      <cite :if={@track.title} class="music-title">{@track.title}</cite>
+    </p>
+    <p :if={@track.album} class="music-album">{@track.album}</p>
+    """
   end
 end
