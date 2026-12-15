@@ -46,7 +46,7 @@ defmodule Portfolio.Application do
     end
   end
 
-  # Sem LISTENBRAINZ_USER o Poller não sobe e a seção mostra só o texto.
+  # Sem LISTENBRAINZ_USER o Poller não sobe e o painel de música não aparece.
   defp music_children do
     case Application.get_env(:portfolio, :listenbrainz_user) do
       user when is_binary(user) and user != "" -> [{Portfolio.Music.Poller, user: user}]

@@ -427,7 +427,20 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Estante 2D ---------------------------------------------------------- */
 .shelf-section { padding-top: 64px; }
-.shelf-layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; margin-top: 30px; }
+.shelf-layout { margin-top: 30px; }
+/* Estante + card. Sozinha (sem música), o card fica ao lado como sempre. */
+.shelf-main { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; min-width: 0; }
+/* Com o painel de música (slot :aside): estante e card empilhados, a música
+   embaixo em telas menores e numa coluna à direita a partir de 1024 px. */
+.has-aside { display: flex; flex-direction: column; gap: 44px; }
+.has-aside .shelf-main { flex-direction: column; align-items: stretch; gap: 28px; }
+.has-aside .shelf-case { flex: none; }
+.has-aside .shelf-card { flex: none; align-self: center; width: min(100%, 400px); transform: rotate(-1deg); }
+.shelf-aside { min-width: 0; padding-top: 24px; border-top: 1px dotted var(--ink-muted); }
+@media (min-width: 1024px) {
+  .has-aside { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 56px; align-items: start; }
+  .shelf-aside { padding: 4px 0 0 36px; border-top: none; border-left: 1px dotted var(--ink-muted); align-self: stretch; }
+}
 .shelf-case {
   flex: 999 1 420px; min-width: 0; padding: 16px 16px 0; background: #4A3122;
   border-radius: 4px; box-sizing: border-box;
@@ -554,9 +567,28 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .now-col .prose, .now-col p.prose { margin: 0; font-size: 18px; }
 .now-list ul { margin: 0; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
 
-/* Música ao vivo (ListenBrainz), na coluna da trilha */
-.music { margin-top: 18px; padding-top: 12px; border-top: 1px dotted var(--ink-muted); display: flex; flex-direction: column; gap: 12px; }
+/* Música ao vivo (ListenBrainz), no painel "Trilha" ao lado da estante */
+.music { display: flex; flex-direction: column; gap: 18px; }
+.music-head {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 28px;
+}
 .music-entry { min-width: 0; }
+.music-recent { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.music-listen {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 55%, transparent);
+  transition: background-color .2s ease;
+}
+.music-listen:last-child { border-bottom: none; }
+.music-listen:hover { background-color: color-mix(in srgb, var(--accent) 6%, transparent); }
+.music-listen .music-track { grid-column: 1; font-size: 17px; }
+.music-listen .music-album { grid-column: 1; font-size: 14px; }
+.music-listen .music-when { grid-column: 2; grid-row: 1; font-size: 14px; white-space: nowrap; }
 .music-label {
   margin: 0 0 2px;
   display: flex;
@@ -574,7 +606,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .music-album { margin: 2px 0 0; font-size: 15px; font-style: italic; color: var(--ink-muted); overflow-wrap: anywhere; }
 .music-top { margin: 0; padding-left: 22px; list-style: lower-roman; font-size: 17px; overflow-wrap: anywhere; }
 .music-top li::marker { color: var(--ink-muted); }
-.music-link { align-self: flex-start; font-variant: small-caps; letter-spacing: 0.08em; font-size: 15px; color: var(--ink-muted); }
+.music-link { align-self: flex-start; font-variant: small-caps; letter-spacing: 0.08em; font-size: 15px; color: var(--ink-muted); transition: color .2s ease; }
+.music-link:hover { color: var(--accent); }
 
 /* Equalizador: três barras que sobem e descem enquanto toca */
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 13px; height: 11px; align-self: center; }

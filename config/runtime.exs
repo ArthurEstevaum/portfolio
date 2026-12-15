@@ -32,7 +32,8 @@ if config_env() == :prod do
 
   config :portfolio, :backup_dir, System.get_env("BACKUP_DIR")
 
-  # Opcional: usuário do ListenBrainz da seção "Agora". Sem ele, nada é consultado.
+  # Opcional: usuário do ListenBrainz (painel "Trilha", ao lado da estante).
+  # Sem ele, nada é consultado.
   config :portfolio, :listenbrainz_user, System.get_env("LISTENBRAINZ_USER")
 
   config :portfolio, Portfolio.Repo,

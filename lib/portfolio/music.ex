@@ -14,7 +14,7 @@ defmodule Portfolio.Music do
 
   @type state :: %{
           now_playing: Client.track() | nil,
-          last: Client.listen() | nil,
+          recent: [Client.listen()],
           top_artists: [Client.artist()],
           profile_url: String.t()
         }

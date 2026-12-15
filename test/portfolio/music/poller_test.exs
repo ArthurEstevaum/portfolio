@@ -26,9 +26,17 @@ defmodule Portfolio.Music.PollerTest do
               Req.Test.json(conn, %{"payload" => %{"listens" => playing}})
 
             "/1/user/u/listens" ->
+              assert conn.query_string == "count=5"
+
               Req.Test.json(conn, %{
                 "payload" => %{
-                  "listens" => [%{"track_metadata" => @meta, "listened_at" => 1_765_800_000}]
+                  "listens" => [
+                    %{"track_metadata" => @meta, "listened_at" => 1_765_800_000},
+                    %{
+                      "track_metadata" => %{"artist_name" => "Björk", "track_name" => "Jóga"},
+                      "listened_at" => 1_765_799_000
+                    }
+                  ]
                 }
               })
 
@@ -74,7 +82,11 @@ defmodule Portfolio.Music.PollerTest do
     :ok = Poller.poll_now(pid)
     assert_receive {:music, state}
     assert state.now_playing == %{artist: "Nina Simone", title: "Feeling Good", album: nil}
-    assert state.last.track.title == "Feeling Good"
+    assert [first, second] = state.recent
+    assert first.track.title == "Feeling Good"
+    assert first.listened_at == DateTime.from_unix!(1_765_800_000)
+    assert second.track.artist == "Björk"
+    refute Map.has_key?(state, :last)
     assert state.top_artists == [%{name: "Nina Simone", count: 5}]
     assert state.profile_url == "https://listenbrainz.org/user/u/"
     assert Music.current(table) == state

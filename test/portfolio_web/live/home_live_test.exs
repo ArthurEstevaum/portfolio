@@ -114,10 +114,16 @@ defmodule PortfolioWeb.HomeLiveTest do
     assert has_element?(view, ~s([phx-hook="Greeting"]))
   end
 
-  test "agora vem do now.md do idioma" do
-    {:ok, _view, html} = live(build_conn(), "/pt")
-    assert html =~ "Estudando OTP e sistemas distribuídos"
-    assert html =~ "Trilha de trabalho"
+  test "agora vem do now.md do idioma, sem a trilha de texto" do
+    {:ok, pt, _html} = live(build_conn(), "/pt")
+    assert has_element?(pt, "#agora", "Estudando OTP e sistemas distribuídos")
+    refute has_element?(pt, "#agora", "Chopin")
+    refute has_element?(pt, "#agora", "Trilha de trabalho")
+
+    {:ok, en, _html} = live(build_conn(), "/en")
+    assert has_element?(en, "#agora", "Studying OTP and distributed systems")
+    refute has_element?(en, "#agora", "Chopin")
+    refute has_element?(en, "#agora", "Work soundtrack")
   end
 
   test "gravuras usam webp com srcset" do

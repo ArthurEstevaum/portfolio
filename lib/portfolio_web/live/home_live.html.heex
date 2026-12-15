@@ -133,58 +133,20 @@
     </article>
   </section>
 
-  <.bookshelf books={@books} picked={@picked} />
+  <.bookshelf books={@books} picked={@picked}>
+    <:aside :if={@music}>
+      <.music_panel music={@music} utc_now={@utc_now} />
+    </:aside>
+  </.bookshelf>
 
-  <section id="agora" class="now" data-fallback={@now.entry.fallback? && "true"}>
-    <p :if={@now.entry.fallback?} class="fallback-note now-fallback">
+  <section id="agora" class="now" data-fallback={@now.fallback? && "true"}>
+    <p :if={@now.fallback?} class="fallback-note now-fallback">
       {gettext("not translated yet")}
     </p>
     <div class="now-col">
-      <h3>{@now.entry.title}</h3>
-      <p class="now-date">{@now.entry.status}</p>
-      <div class="prose now-list" lang={@now.entry.locale}>{raw(@now.list_html)}</div>
-    </div>
-    <div :if={@now.trail_title} class="now-col">
-      <h3 lang={@now.entry.locale}>{@now.trail_title}</h3>
-      <p class="prose" lang={@now.entry.locale}>{raw(@now.trail_html)}</p>
-      <div :if={@music} id="musica" class="music" aria-live="polite">
-        <%= cond do %>
-          <% @music.now_playing -> %>
-            <div id="musica-now" class="music-entry">
-              <p class="music-label">
-                <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                {gettext("playing now")}
-              </p>
-              <.music_track track={@music.now_playing} />
-            </div>
-          <% @music.last -> %>
-            <div id="musica-last" class="music-entry">
-              <p class="music-label">
-                {gettext("last track")}
-                <span class="music-when">
-                  · {PortfolioWeb.RelativeTime.ago(@music.last.listened_at, @utc_now)}
-                </span>
-              </p>
-              <.music_track track={@music.last.track} />
-            </div>
-          <% true -> %>
-        <% end %>
-        <div :if={@music.top_artists != []} id="musica-top" class="music-entry">
-          <p class="music-label">{gettext("most played this month")}</p>
-          <ol class="music-top">
-            <li :for={artist <- @music.top_artists}>{artist.name}</li>
-          </ol>
-        </div>
-        <a
-          id="musica-link"
-          class="music-link"
-          href={@music.profile_url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {gettext("see on ListenBrainz")} ↗
-        </a>
-      </div>
+      <h3>{@now.title}</h3>
+      <p class="now-date">{@now.status}</p>
+      <div class="prose now-list" lang={@now.locale}>{raw(@now.body_html)}</div>
     </div>
   </section>
 

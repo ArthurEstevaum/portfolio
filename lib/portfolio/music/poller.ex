@@ -2,8 +2,8 @@ defmodule Portfolio.Music.Poller do
   @moduledoc """
   Único processo que fala com o ListenBrainz, não importa quantos visitantes.
 
-  A cada `:poll_interval` (30 s) busca "tocando agora" e a última escuta; a cada
-  `:stats_interval` (1 h), os artistas do mês. Grava o estado na tabela ETS e
+  A cada `:poll_interval` (30 s) busca "tocando agora" e as últimas 5
+  escutas; a cada `:stats_interval` (1 h), os artistas do mês. Grava o estado na tabela ETS e
   faz broadcast de `{:music, state}` só quando ele muda. Em erro mantém a
   última parte boa e registra um aviso.
 
@@ -19,6 +19,7 @@ defmodule Portfolio.Music.Poller do
   alias Portfolio.Music.Client
 
   @poll_interval :timer.seconds(30)
+  @recent_count 5
   @stats_interval :timer.hours(1)
 
   def start_link(opts) do
@@ -27,7 +28,7 @@ defmodule Portfolio.Music.Poller do
     GenServer.start_link(__MODULE__, opts, gen_opts)
   end
 
-  @doc "Consulta tudo agora (tocando, última e artistas do mês) e espera terminar."
+  @doc "Consulta tudo agora (tocando, últimas escutas e artistas do mês) e espera terminar."
   def poll_now(server \\ __MODULE__), do: GenServer.call(server, :poll_now, 20_000)
 
   @impl true
@@ -74,7 +75,7 @@ defmodule Portfolio.Music.Poller do
   defp fetch_recent(state) do
     state
     |> fetch(:now_playing, &Client.playing_now/1)
-    |> fetch(:last, &Client.latest_listen/1)
+    |> fetch(:recent, &Client.recent_listens(&1, @recent_count))
   end
 
   defp fetch_stats(state), do: fetch(state, :top_artists, &Client.top_artists/1)
@@ -114,6 +115,6 @@ defmodule Portfolio.Music.Poller do
   defp publish(state), do: state
 
   defp empty(user) do
-    %{now_playing: nil, last: nil, top_artists: [], profile_url: Music.profile_url(user)}
+    %{now_playing: nil, recent: [], top_artists: [], profile_url: Music.profile_url(user)}
   end
 end
