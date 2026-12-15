@@ -69,6 +69,18 @@ defmodule Portfolio.Music.Client do
 
   def sanitize(_), do: nil
 
+  @doc """
+  Opções de conexão. Na imagem do Nix os certificados ficam em
+  `SSL_CERT_FILE`, fora dos caminhos que o OTP procura sozinho, então o
+  bundle é passado explicitamente quando o arquivo existe.
+  """
+  @spec connect_options(String.t() | nil) :: keyword()
+  def connect_options(cert_file) do
+    if is_binary(cert_file) and cert_file != "" and File.regular?(cert_file),
+      do: [timeout: @timeout, transport_opts: [cacertfile: cert_file]],
+      else: [timeout: @timeout]
+  end
+
   defp get(path, params, opts) do
     req_options =
       :portfolio
@@ -83,7 +95,7 @@ defmodule Portfolio.Music.Client do
       retry: false,
       decode_body: false,
       receive_timeout: @timeout,
-      connect_options: [timeout: @timeout]
+      connect_options: connect_options(System.get_env("SSL_CERT_FILE"))
     ]
     |> Keyword.merge(req_options)
     |> Req.get()

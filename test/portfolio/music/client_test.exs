@@ -185,4 +185,21 @@ defmodule Portfolio.Music.ClientTest do
       assert Client.sanitize(42) == nil
     end
   end
+
+  describe "connect_options/1" do
+    @tag :tmp_dir
+    test "usa o bundle de CAs de SSL_CERT_FILE quando o arquivo existe", %{tmp_dir: dir} do
+      path = Path.join(dir, "ca-bundle.crt")
+      File.write!(path, "")
+      opts = Client.connect_options(path)
+      assert opts[:transport_opts] == [cacertfile: path]
+      assert opts[:timeout] == 5_000
+    end
+
+    test "sem SSL_CERT_FILE, ou com caminho inexistente, fica no padrão do OTP" do
+      refute Keyword.has_key?(Client.connect_options(nil), :transport_opts)
+      refute Keyword.has_key?(Client.connect_options(""), :transport_opts)
+      refute Keyword.has_key?(Client.connect_options("/nao/existe.crt"), :transport_opts)
+    end
+  end
 end
