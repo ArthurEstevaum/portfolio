@@ -80,7 +80,7 @@ defmodule Portfolio.Music.Poller do
   defp fetch_stats(state), do: fetch(state, :top_artists, &Client.top_artists/1)
 
   defp fetch(state, key, fun) do
-    case fun.(state.user) do
+    case safe_call(fun, state.user) do
       {:ok, value} ->
         base = Map.get(state, :pending) || state.music || empty(state.user)
         Map.put(state, :pending, Map.put(base, key, value))
@@ -89,6 +89,14 @@ defmodule Portfolio.Music.Poller do
         Logger.warning("ListenBrainz: falha ao buscar #{key}: #{inspect(reason)}")
         state
     end
+  end
+
+  # Uma exceção inesperada (ex.: corpo corrompido) vira erro comum: o processo
+  # não cai, então não esgota o limite de reinícios do supervisor da aplicação.
+  defp safe_call(fun, user) do
+    fun.(user)
+  rescue
+    e -> {:error, {:exception, Exception.message(e)}}
   end
 
   defp publish(%{pending: new} = state) when is_map(new) do

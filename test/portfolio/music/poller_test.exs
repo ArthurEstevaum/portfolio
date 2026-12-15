@@ -17,6 +17,9 @@ defmodule Portfolio.Music.PollerTest do
         :error ->
           Plug.Conn.send_resp(conn, 500, "boom")
 
+        :raise ->
+          raise "falha inesperada"
+
         %{playing: playing, artists: artists} ->
           case conn.request_path do
             "/1/user/u/playing-now" ->
@@ -100,6 +103,21 @@ defmodule Portfolio.Music.PollerTest do
     refute_receive {:music, _}
     assert Music.current(table) == good
     assert Process.alive?(pid)
+  end
+
+  test "exceção inesperada no cliente não derruba o processo" do
+    agent = api(%{playing: [%{"track_metadata" => @meta}], artists: []})
+    %{pid: pid, table: table} = start_poller()
+
+    :ok = Poller.poll_now(pid)
+    assert_receive {:music, good}
+
+    Agent.update(agent, fn _ -> :raise end)
+
+    log = capture_log(fn -> :ok = Poller.poll_now(pid) end)
+    assert log =~ "ListenBrainz"
+    assert Process.alive?(pid)
+    assert Music.current(table) == good
   end
 
   test "sem nenhuma resposta boa o estado continua nil" do
